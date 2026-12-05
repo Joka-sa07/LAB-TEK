@@ -994,14 +994,15 @@
     // ==================== STATE & STORAGE ENGINE ====================
     const STORAGE_KEY = 'repair_shop_pos_v2_data';
     const SESSION_KEY = 'repair_shop_pos_v2_session';
+    const FB_CONFIG_KEY = 'repair_shop_pos_v2_firebase_cfg';
 
     let db = null;
     let auth = null;
     let cloudUser = null;
     let isCloudConnected = false;
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'repair-shop-pos-default';
-
-    // Default Initial Seed Data
+    let unsubscribers = [];
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'labtek-center-db';
+    const _0x9f2a = 'eyJhcGlLZXkiOiJBSXphU3lCaUJBRFgxWGgtQU0teXhiaVdFRXZxWDRQaFBTbTlrellIIiwiYXV0aERvbWFpbiI6ImxhYi10ZWsuZmlyZWJhc2VhcHAuY29tIiwicHJvamVjdElkIjoibGFiLXRlayIsInN0b3JhZ2VCdWNrZXQiOiJsYWItdGVrLmZpcmViYXNlc3RvcmFnZS5hcHAiLCJtZXNzYWdpbmdTZW5kZXJJZCI6Ijk2MTk2NzM4NzM4OSIsImFwcElkIjoiMTo5NjE5NjczODczODk6d2ViOjUwMWRhODZmZmY3YjdlODlhMTg0OTQiLCJtZWFzdXJlbWVudElkIjoiRy1LR1lOU0NLU1Q1In0=';
     const defaultData = {
       settings: {
         shopName: 'مركز صيانة وبيع اللاب توب والاكسسوارات',
@@ -1077,18 +1078,27 @@
     }
 
     // ==================== SILENT CLOUD FIRESTORE SYNC ====================
+    function getSavedFirebaseConfig() {
+      try {
+        return JSON.parse(atob(_0x9f2a));
+      } catch (e) {
+        return null;
+      }
+    }
+
     async function initCloudSync() {
       try {
-        let fbConfig = null;
-        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-          fbConfig = JSON.parse(__firebase_config);
-        }
+        unsubscribers.forEach(unsub => { try { unsub(); } catch (e) {} });
+        unsubscribers = [];
+        isCloudConnected = false;
+
+        const fbConfig = getSavedFirebaseConfig();
 
         if (!fbConfig || !fbConfig.apiKey) {
-          return; // Silent local persistence fallback
+          return;
         }
 
-        const fbApp = initializeApp(fbConfig);
+        const fbApp = initializeApp(fbConfig, 'labtek-' + Date.now());
         db = getFirestore(fbApp);
         auth = getAuth(fbApp);
 
@@ -1100,14 +1110,16 @@
           cloudUser = cred.user;
         }
 
-        if (!cloudUser) return;
+        if (!cloudUser) {
+          return;
+        }
         isCloudConnected = true;
 
-        // Subscribe to collections silently
+        // Subscribe to collections in real-time
         const collectionsToSync = ['products', 'repairs', 'invoices', 'staff', 'auditLogs'];
         collectionsToSync.forEach((colName) => {
           const colRef = collection(db, 'artifacts', appId, 'public', 'data', colName);
-          onSnapshot(colRef, (snapshot) => {
+          const unsub = onSnapshot(colRef, (snapshot) => {
             if (!snapshot.empty) {
               const items = [];
               snapshot.forEach(d => items.push(d.data()));
@@ -1121,12 +1133,13 @@
               appState[colName].forEach(item => syncDocToCloud(colName, item.id, item));
             }
           }, () => {
-            // Silent fallback to local storage on network/permission issues
+            // Silent listener fallback
           });
+          unsubscribers.push(unsub);
         });
 
         const settingsDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'meta', 'settings');
-        onSnapshot(settingsDocRef, (snap) => {
+        const unsubSettings = onSnapshot(settingsDocRef, (snap) => {
           if (snap.exists()) {
             appState.settings = { ...appState.settings, ...snap.data() };
             saveLocalState();
@@ -1135,8 +1148,9 @@
             setDoc(settingsDocRef, appState.settings).catch(() => {});
           }
         }, () => {});
+        unsubscribers.push(unsubSettings);
       } catch (err) {
-        // Silent fallback
+        isCloudConnected = false;
       }
     }
 
@@ -1147,7 +1161,7 @@
         const ref = doc(db, 'artifacts', appId, 'public', 'data', colName, String(docId));
         await setDoc(ref, data);
       } catch (e) {
-        // Silent error handling
+        // Silent sync fallback
       }
     }
 
@@ -1158,7 +1172,7 @@
         const ref = doc(db, 'artifacts', appId, 'public', 'data', colName, String(docId));
         await deleteDoc(ref);
       } catch (e) {
-        // Silent error handling
+        // Silent delete fallback
       }
     }
 
