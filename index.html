@@ -669,98 +669,9 @@
               <i data-lucide="printer" class="w-4 h-4"></i>
               <span>طباعة تقرير السجل</span>
             </button>
-          </div>
-        </div>
-
-        <!-- Audit Summary Counters -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-          <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
-            <div>
-              <p class="text-xs font-bold text-slate-500">إجمالي حركات اليوم</p>
-              <h3 id="audit-stat-today" class="text-2xl font-extrabold text-slate-800 mt-1">0</h3>
-            </div>
-            <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
-              <i data-lucide="activity" class="w-5 h-5"></i>
-            </div>
-          </div>
-
-          <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
-            <div>
-              <p class="text-xs font-bold text-slate-500">عمليات البيع والفواتير</p>
-              <h3 id="audit-stat-sales" class="text-2xl font-extrabold text-emerald-600 mt-1">0</h3>
-            </div>
-            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-              <i data-lucide="receipt" class="w-5 h-5"></i>
-            </div>
-          </div>
-
-          <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
-            <div>
-              <p class="text-xs font-bold text-slate-500">تحديثات أجهزة الصيانة</p>
-              <h3 id="audit-stat-repairs" class="text-2xl font-extrabold text-amber-600 mt-1">0</h3>
-            </div>
-            <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
-              <i data-lucide="wrench" class="w-5 h-5"></i>
-            </div>
-          </div>
-
-          <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
-            <div>
-              <p class="text-xs font-bold text-slate-500">تعديلات وحذف (مخزون/تذاكر)</p>
-              <h3 id="audit-stat-edits" class="text-2xl font-extrabold text-rose-600 mt-1">0</h3>
-            </div>
-            <div class="w-11 h-11 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
-              <i data-lucide="file-warning" class="w-5 h-5"></i>
-            </div>
-          </div>
-        </div>
-
-        <!-- Advanced Filters Bar -->
-        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs space-y-3">
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-            <div class="lg:col-span-2 relative">
-              <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-3 text-slate-400"></i>
-              <input type="text" id="audit-search" placeholder="بحث في التفاصيل (رقم فاتورة، تذكرة، عميل، صنف)..."
-                class="w-full pr-10 pl-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-indigo-500">
-            </div>
-
-            <select id="audit-filter-employee" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold text-slate-700 outline-none">
-              <option value="all">جميع الموظفين</option>
-            </select>
-
-            <select id="audit-filter-category" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold text-slate-700 outline-none">
-              <option value="all">جميع الأقسام</option>
-              <option value="تسجيل دخول/خروج">تسجيل دخول/خروج</option>
-              <option value="فواتير ومبيعات">فواتير ومبيعات</option>
-              <option value="أجهزة الصيانة">أجهزة الصيانة</option>
-              <option value="المخزون والإكسسوارات">المخزون والإكسسوارات</option>
-              <option value="إدارة الموظفين">إدارة الموظفين</option>
-              <option value="إعدادات المحل">إعدادات المحل</option>
-            </select>
-
-            <select id="audit-filter-type" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold text-slate-700 outline-none">
-              <option value="all">جميع أنواع الحركات</option>
-              <option value="إضافة">إضافة</option>
-              <option value="تعديل">تعديل</option>
-              <option value="حذف">حذف</option>
-              <option value="تغيير حالة">تغيير حالة</option>
-              <option value="طباعة/واتساب">طباعة/واتساب</option>
-              <option value="دخول/خروج">دخول/خروج</option>
-            </select>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-slate-100 text-xs">
-            <span class="font-bold text-slate-600">تصفية بالتاريخ:</span>
-            <div class="flex items-center gap-2">
-              <label class="text-slate-500">من:</label>
-              <input type="date" id="audit-date-from" class="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg outline-none">
-            </div>
-            <div class="flex items-center gap-2">
-              <label class="text-slate-500">إلى:</label>
-              <input type="date" id="audit-date-to" class="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg outline-none">
-            </div>
-            <button onclick="resetAuditFilters()" class="mr-auto px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-lg transition">
-              إعادة ضبط الفلاتر
+            <button id="clear-audit-log-btn" onclick="openClearAuditModal()" class="px-4 py-2.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-sm font-bold shadow-xs transition flex items-center gap-2">
+              <i class="fa-solid fa-trash-can"></i>
+              <span>مسح السجل</span>
             </button>
           </div>
         </div>
@@ -1042,6 +953,33 @@
         <button type="button" onclick="confirmDeleteInvoice()" class="px-5 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-sm font-bold flex items-center gap-2">
           <i class="fa-solid fa-trash"></i>
           <span>تأكيد الحذف</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 5: Confirm Clear Audit Log (General Manager Only) -->
+  <div id="clear-audit-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-lg font-extrabold text-rose-600 flex items-center gap-2">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <span>تأكيد مسح سجل حركات النظام</span>
+        </h3>
+        <button onclick="closeModal('clear-audit-modal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
+      </div>
+      <div class="text-sm text-slate-700 space-y-2 leading-relaxed">
+        <p>هل أنت متأكد من رغبتك في <strong>مسح جميع حركات السجل التفصيلي</strong> نهائياً؟</p>
+        <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold">
+          <i class="fa-solid fa-circle-info ml-1"></i>
+          تنبيه: لا يمكن التراجع عن هذه العملية بعد التأكيد، وسيتم توثيق عملية المسح باسم المدير العام في بداية السجل الجديد.
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+        <button type="button" onclick="closeModal('clear-audit-modal')" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-sm font-bold">إلغاء</button>
+        <button type="button" onclick="confirmClearAuditLog()" class="px-5 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-sm font-bold flex items-center gap-2">
+          <i class="fa-solid fa-trash-can"></i>
+          <span>تأكيد مسح السجل</span>
         </button>
       </div>
     </div>
@@ -1337,6 +1275,8 @@
       document.getElementById('nav-staff-btn').classList.toggle('hidden', !isAdmin);
       document.getElementById('nav-audit-btn').classList.toggle('hidden', !isAdmin);
       document.getElementById('nav-settings-btn').classList.toggle('hidden', !isAdmin);
+      const clearAuditBtn = document.getElementById('clear-audit-log-btn');
+      if (clearAuditBtn) clearAuditBtn.classList.toggle('hidden', !isAdmin);
 
       applyShopSettingsUI();
       refreshAllUI();
@@ -2521,41 +2461,31 @@
     }
 
     // ==================== GENERAL MANAGER AUDIT LOG RENDERING ====================
-    ['audit-search', 'audit-filter-employee', 'audit-filter-category', 'audit-filter-type', 'audit-date-from', 'audit-date-to'].forEach(elId => {
-      const el = document.getElementById(elId);
-      if (el) {
-        el.addEventListener(el.tagName === 'INPUT' && el.type === 'text' ? 'input' : 'change', renderAuditLog);
-      }
-    });
-
-    window.resetAuditFilters = function() {
-      document.getElementById('audit-search').value = '';
-      document.getElementById('audit-filter-employee').value = 'all';
-      document.getElementById('audit-filter-category').value = 'all';
-      document.getElementById('audit-filter-type').value = 'all';
-      document.getElementById('audit-date-from').value = '';
-      document.getElementById('audit-date-to').value = '';
-      renderAuditLog();
-    };
-
     function getFilteredAuditLogs() {
-      const search = document.getElementById('audit-search').value.trim().toLowerCase();
-      const empFilter = document.getElementById('audit-filter-employee').value;
-      const catFilter = document.getElementById('audit-filter-category').value;
-      const typeFilter = document.getElementById('audit-filter-type').value;
-      const dateFrom = document.getElementById('audit-date-from').value;
-      const dateTo = document.getElementById('audit-date-to').value;
+      const searchEl = document.getElementById('audit-search');
+      const empEl = document.getElementById('audit-filter-employee');
+      const catEl = document.getElementById('audit-filter-category');
+      const typeEl = document.getElementById('audit-filter-type');
+      const fromEl = document.getElementById('audit-date-from');
+      const toEl = document.getElementById('audit-date-to');
+
+      const search = searchEl ? searchEl.value.trim().toLowerCase() : '';
+      const empFilter = empEl ? empEl.value : 'all';
+      const catFilter = catEl ? catEl.value : 'all';
+      const typeFilter = typeEl ? typeEl.value : 'all';
+      const dateFrom = fromEl ? fromEl.value : '';
+      const dateTo = toEl ? toEl.value : '';
 
       return appState.auditLogs.filter(log => {
         const matchSearch = !search ||
-          log.details.toLowerCase().includes(search) ||
-          log.employeeName.toLowerCase().includes(search) ||
-          log.category.toLowerCase().includes(search);
+          (log.details && log.details.toLowerCase().includes(search)) ||
+          (log.employeeName && log.employeeName.toLowerCase().includes(search)) ||
+          (log.category && log.category.toLowerCase().includes(search));
         const matchEmp = empFilter === 'all' || log.employeeName === empFilter;
         const matchCat = catFilter === 'all' || log.category === catFilter;
         const matchType = typeFilter === 'all' || log.actionType === typeFilter;
 
-        const logDate = log.timestamp.split('T')[0];
+        const logDate = log.timestamp ? log.timestamp.split('T')[0] : '';
         const matchFrom = !dateFrom || logDate >= dateFrom;
         const matchTo = !dateTo || logDate <= dateTo;
 
@@ -2577,35 +2507,13 @@
     function renderAuditLog() {
       if (!currentUser || currentUser.role !== 'مدير') return;
 
-      // Populate unique employee names dropdown while keeping current selection
-      const empSelect = document.getElementById('audit-filter-employee');
-      const currentVal = empSelect.value;
-      const uniqueNames = [...new Set([
-        ...appState.staff.map(s => s.fullName),
-        ...appState.auditLogs.map(l => l.employeeName)
-      ])].filter(Boolean);
-
-      empSelect.innerHTML = `<option value="all">جميع الموظفين</option>` +
-        uniqueNames.map(name => `<option value="${escapeHTML(name)}" ${name === currentVal ? 'selected' : ''}>${escapeHTML(name)}</option>`).join('');
-
-      // Summary Counters
-      const todayStr = new Date().toISOString().split('T')[0];
-      const todayLogs = appState.auditLogs.filter(l => l.timestamp.startsWith(todayStr));
-      const salesLogsCount = appState.auditLogs.filter(l => l.category === 'فواتير ومبيعات' && l.actionType === 'إضافة').length;
-      const repairLogsCount = appState.auditLogs.filter(l => l.category === 'أجهزة الصيانة').length;
-      const editsDeletesCount = appState.auditLogs.filter(l => ['تعديل', 'حذف'].includes(l.actionType)).length;
-
-      document.getElementById('audit-stat-today').textContent = todayLogs.length;
-      document.getElementById('audit-stat-sales').textContent = salesLogsCount;
-      document.getElementById('audit-stat-repairs').textContent = repairLogsCount;
-      document.getElementById('audit-stat-edits').textContent = editsDeletesCount;
-
-      // Render Table
-      const filtered = getFilteredAuditLogs();
       const tbody = document.getElementById('audit-log-table-body');
+      if (!tbody) return;
+
+      const filtered = getFilteredAuditLogs();
 
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="5" class="py-10 text-center text-slate-400">لا توجد حركات مسجلة تطابق الفلتر المحدد</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" class="py-10 text-center text-slate-400">لا توجد حركات مسجلة في السجل حالياً</td></tr>`;
         return;
       }
 
@@ -2680,6 +2588,41 @@
 
       window.print();
       setTimeout(() => printArea.classList.add('hidden'), 500);
+    };
+
+    window.openClearAuditModal = function() {
+      if (!currentUser || currentUser.role !== 'مدير') {
+        showToast('هذه الصلاحية متاحة للمدير العام فقط', 'error');
+        return;
+      }
+      document.getElementById('clear-audit-modal').classList.remove('hidden');
+    };
+
+    window.confirmClearAuditLog = function() {
+      if (!currentUser || currentUser.role !== 'مدير') {
+        showToast('هذه الصلاحية متاحة للمدير العام فقط', 'error');
+        closeModal('clear-audit-modal');
+        return;
+      }
+
+      const logsToDelete = [...appState.auditLogs];
+      appState.auditLogs = [];
+      saveLocalState();
+
+      logsToDelete.forEach(log => {
+        if (log && log.id) {
+          deleteDocFromCloud('auditLogs', log.id);
+        }
+      });
+
+      closeModal('clear-audit-modal');
+      recordAuditLog(
+        'إعدادات المحل',
+        'حذف',
+        `مسح سجل حركات النظام بالكامل بواسطة المدير العام (${currentUser.fullName})`
+      );
+      renderAuditLog();
+      showToast('تم مسح سجل حركات النظام بنجاح', 'info');
     };
 
     // ==================== DASHBOARD & GLOBAL REFRESH ====================
