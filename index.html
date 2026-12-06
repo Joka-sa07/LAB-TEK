@@ -97,10 +97,6 @@
         </div>
         <h1 id="login-shop-title" class="text-2xl font-extrabold text-slate-800">مركز صيانة وبيع اللاب توب</h1>
         <p class="text-sm text-slate-500 mt-1">تسجيل الدخول إلى نظام الصيانة والمبيعات والمخزون</p>
-        <div class="mt-2 inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-600 cloud-status-badge">
-          <i class="fa-solid fa-cloud"></i>
-          <span>جاري التحقق من السحابة...</span>
-        </div>
       </div>
 
       <form id="login-form" class="space-y-4">
@@ -144,12 +140,7 @@
         <button id="mobile-menu-btn" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white">
           <i class="fa-solid fa-bars text-lg"></i>
         </button>
-        <span id="mobile-shop-name" class="font-bold text-base truncate max-w-[180px]">مركز الصيانة الذكي</span>
-      </div>
-      <div class="flex items-center gap-2">
-        <span class="text-xs px-2.5 py-1 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 font-bold cloud-status-badge">
-          <i class="fa-solid fa-cloud ml-1"></i>Firebase
-        </span>
+        <span id="mobile-shop-name" class="font-bold text-base truncate max-w-[220px]">مركز الصيانة الذكي</span>
       </div>
     </header>
 
@@ -175,17 +166,14 @@
       </div>
 
       <!-- Current User Profile Card -->
-      <div class="p-4 mx-3 mt-4 rounded-xl bg-slate-800/80 border border-slate-700/60 flex items-center justify-between gap-2">
-        <div class="flex items-center gap-3 overflow-hidden">
-          <div class="w-10 h-10 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 flex items-center justify-center font-bold shrink-0">
-            <i class="fa-solid fa-user-shield"></i>
-          </div>
-          <div class="overflow-hidden">
-            <p id="current-user-name" class="font-bold text-sm text-white truncate">المدير العام</p>
-            <span id="current-user-role" class="inline-block text-[11px] px-2 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 font-medium">مدير النظام</span>
-          </div>
+      <div class="p-4 mx-3 mt-4 rounded-xl bg-slate-800/80 border border-slate-700/60 flex items-center gap-3 overflow-hidden">
+        <div class="w-10 h-10 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 flex items-center justify-center font-bold shrink-0">
+          <i class="fa-solid fa-user-shield"></i>
         </div>
-        <span class="text-[10px] px-2 py-1 rounded-lg bg-slate-900/80 text-slate-300 font-bold shrink-0 cloud-status-badge">سحابي</span>
+        <div class="overflow-hidden">
+          <p id="current-user-name" class="font-bold text-sm text-white truncate">المدير العام</p>
+          <span id="current-user-role" class="inline-block text-[11px] px-2 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 font-medium">مدير النظام</span>
+        </div>
       </div>
 
       <!-- Nav Links -->
@@ -235,7 +223,7 @@
 
         <button data-tab="shop-settings" id="nav-settings-btn" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition text-slate-300 hover:bg-slate-800 hover:text-white">
           <i class="fa-solid fa-store w-5 text-center"></i>
-          <span>بيانات المحل و Firebase</span>
+          <span>بيانات المحل</span>
         </button>
       </nav>
 
@@ -256,7 +244,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h1 class="text-2xl font-extrabold text-slate-800">لوحة التحكم والمتابعة</h1>
-            <p class="text-sm text-slate-500">نظرة شاملة على مبيعات اليوم، أجهزة الصيانة، وحالة المخزون (مرجع سحابي Firebase)</p>
+            <p class="text-sm text-slate-500">نظرة شاملة على مبيعات اليوم، أجهزة الصيانة، وحالة المخزون</p>
           </div>
           <!-- Quick Actions -->
           <div class="flex flex-wrap gap-2">
@@ -727,14 +715,14 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 8: SHOP INFO & FIREBASE SETTINGS (ADMIN ONLY) ==================== -->
+      <!-- ==================== TAB 8: SHOP INFO SETTINGS (ADMIN ONLY) ==================== -->
       <section id="tab-shop-settings" class="tab-content hidden space-y-6">
         <div>
-          <h1 class="text-2xl font-extrabold text-slate-800">بيانات المحل وإعدادات Firebase السحابية</h1>
-          <p class="text-sm text-slate-500">تخصيص بيانات الفواتير وتعديل بيانات مشروع Firebase بسهولة</p>
+          <h1 class="text-2xl font-extrabold text-slate-800">بيانات المحل</h1>
+          <p class="text-sm text-slate-500">تخصيص بيانات الفواتير والإيصالات الخاصة بالمركز</p>
         </div>
 
-        <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+        <div class="max-w-2xl">
           <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
             <h3 class="font-bold text-lg text-slate-800 flex items-center gap-2 border-b border-slate-100 pb-3">
               <i class="fa-solid fa-store text-indigo-600"></i>
@@ -764,64 +752,6 @@
               <button type="submit" class="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-sm transition shadow-sm">
                 حفظ بيانات المحل
               </button>
-            </form>
-          </div>
-
-          <!-- Easy Firebase Project Config Editor -->
-          <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h3 class="font-bold text-lg text-slate-800 flex items-center gap-2">
-                <i class="fa-solid fa-fire text-amber-500"></i>
-                <span>بيانات مشروع Firebase (المرجع السحابي)</span>
-              </h3>
-              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 cloud-status-badge">غير متصل</span>
-            </div>
-
-            <form id="firebase-config-form" class="space-y-3">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-xs font-bold text-slate-600 mb-1">Project ID</label>
-                  <input type="text" id="fb-project-id" required dir="ltr"
-                    class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono outline-none focus:ring-2 focus:ring-indigo-500">
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-slate-600 mb-1">API Key</label>
-                  <input type="text" id="fb-api-key" required dir="ltr"
-                    class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono outline-none focus:ring-2 focus:ring-indigo-500">
-                </div>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-xs font-bold text-slate-600 mb-1">Auth Domain</label>
-                  <input type="text" id="fb-auth-domain" dir="ltr"
-                    class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono outline-none focus:ring-2 focus:ring-indigo-500">
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-slate-600 mb-1">Storage Bucket</label>
-                  <input type="text" id="fb-storage-bucket" dir="ltr"
-                    class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono outline-none focus:ring-2 focus:ring-indigo-500">
-                </div>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-xs font-bold text-slate-600 mb-1">Messaging Sender ID</label>
-                  <input type="text" id="fb-sender-id" dir="ltr"
-                    class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono outline-none focus:ring-2 focus:ring-indigo-500">
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-slate-600 mb-1">App ID</label>
-                  <input type="text" id="fb-app-id" dir="ltr"
-                    class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono outline-none focus:ring-2 focus:ring-indigo-500">
-                </div>
-              </div>
-              <div class="flex flex-wrap gap-2 pt-2">
-                <button type="submit" class="px-5 py-2.5 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-xl text-xs transition shadow-sm">
-                  حفظ وإعادة الاتصال بـ Firebase
-                </button>
-                <button type="button" onclick="resetFirebaseConfigToDefault()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs transition">
-                  استعادة الافتراضي من الكود
-                </button>
-              </div>
             </form>
           </div>
         </div>
@@ -1093,8 +1023,7 @@
       waitForPendingWrites
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // ==================== EASY FIREBASE PROJECT CONFIGURATION ====================
-    // عدّل بيانات مشروع Firebase هنا مباشرة أو من تبويب "بيانات المحل و Firebase" داخل النظام
+    // ==================== FIREBASE PROJECT CONFIGURATION ====================
     const FIREBASE_PROJECT_CONFIG = {
       apiKey: 'AIzaSyBiBADX1Xh-AM-yxhbiWEEvqX4PhPSm9kzYH',
       authDomain: 'lab-tek.firebaseapp.com',
@@ -1108,14 +1037,12 @@
     // ==================== STATE & OFFLINE-FIRST CLOUD STORAGE ENGINE ====================
     const CACHE_STORAGE_KEY = 'labtek_cloud_cache_v3';
     const SESSION_KEY = 'repair_shop_pos_v2_session';
-    const CUSTOM_FB_CONFIG_KEY = 'labtek_custom_firebase_cfg_v3';
 
     let fbApp = null;
     let db = null;
     let auth = null;
     let cloudUser = null;
     let isCloudConnected = false;
-    let cloudSyncStatusText = 'جاري الاتصال بـ Firebase...';
     let unsubscribers = [];
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'labtek-center-db';
 
@@ -1201,34 +1128,12 @@
       }
     }
 
-    function updateCloudStatusUI() {
-      const online = navigator.onLine;
-      const badges = document.querySelectorAll('.cloud-status-badge');
-      badges.forEach(badge => {
-        if (!online) {
-          badge.className = badge.className
-            .replace(/bg-\S+|text-\S+/g, '') + ' bg-amber-500/15 text-amber-700 border border-amber-500/30';
-          badge.innerHTML = `<i class="fa-solid fa-wifi-slash ml-1"></i><span>أوفلاين (حفظ محلي ومزامنة تلقائية)</span>`;
-        } else if (isCloudConnected) {
-          badge.className = badge.className
-            .replace(/bg-\S+|text-\S+/g, '') + ' bg-emerald-500/15 text-emerald-600 border border-emerald-500/30';
-          badge.innerHTML = `<i class="fa-solid fa-cloud-check ml-1"></i><span>سحابي + أوفلاين (${escapeHTML(getActiveFirebaseConfig().projectId)})</span>`;
-        } else {
-          badge.className = badge.className
-            .replace(/bg-\S+|text-\S+/g, '') + ' bg-amber-500/15 text-amber-700 border border-amber-500/30';
-          badge.innerHTML = `<i class="fa-solid fa-cloud-slash ml-1"></i><span>${escapeHTML(cloudSyncStatusText)}</span>`;
-        }
-      });
-    }
-
     // ==================== ONLINE / OFFLINE NETWORK LISTENERS ====================
     window.addEventListener('offline', () => {
-      updateCloudStatusUI();
       showToast('انقطع الاتصال بالإنترنت — النظام يعمل أوفلاين وسيتم رفع البيانات تلقائياً عند العودة', 'info');
     });
 
     window.addEventListener('online', async () => {
-      updateCloudStatusUI();
       if (!isCloudConnected || !db) {
         await initCloudSync();
       }
@@ -1243,62 +1148,11 @@
     });
 
     // ==================== FIREBASE CLOUD + OFFLINE PERSISTENCE ENGINE ====================
-    function getActiveFirebaseConfig() {
-      try {
-        const customRaw = localStorage.getItem(CUSTOM_FB_CONFIG_KEY);
-        if (customRaw) {
-          const parsed = JSON.parse(customRaw);
-          if (parsed && parsed.apiKey && parsed.projectId) {
-            return { ...FIREBASE_PROJECT_CONFIG, ...parsed };
-          }
-        }
-      } catch (e) {}
-      return { ...FIREBASE_PROJECT_CONFIG };
-    }
-
-    function populateFirebaseConfigForm() {
-      const cfg = getActiveFirebaseConfig();
-      const setVal = (id, v) => {
-        const el = document.getElementById(id);
-        if (el) el.value = v || '';
-      };
-      setVal('fb-project-id', cfg.projectId);
-      setVal('fb-api-key', cfg.apiKey);
-      setVal('fb-auth-domain', cfg.authDomain);
-      setVal('fb-storage-bucket', cfg.storageBucket);
-      setVal('fb-sender-id', cfg.messagingSenderId);
-      setVal('fb-app-id', cfg.appId);
-    }
-
-    document.getElementById('firebase-config-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const newCfg = {
-        projectId: document.getElementById('fb-project-id').value.trim(),
-        apiKey: document.getElementById('fb-api-key').value.trim(),
-        authDomain: document.getElementById('fb-auth-domain').value.trim(),
-        storageBucket: document.getElementById('fb-storage-bucket').value.trim(),
-        messagingSenderId: document.getElementById('fb-sender-id').value.trim(),
-        appId: document.getElementById('fb-app-id').value.trim()
-      };
-      localStorage.setItem(CUSTOM_FB_CONFIG_KEY, JSON.stringify(newCfg));
-      showToast('تم حفظ بيانات مشروع Firebase وجاري إعادة الاتصال...', 'info');
-      await initCloudSync();
-    });
-
-    window.resetFirebaseConfigToDefault = async function() {
-      localStorage.removeItem(CUSTOM_FB_CONFIG_KEY);
-      populateFirebaseConfigForm();
-      showToast('تمت استعادة إعدادات Firebase الافتراضية من الكود', 'info');
-      await initCloudSync();
-    };
-
     async function initCloudSync() {
       try {
         unsubscribers.forEach(unsub => { try { unsub(); } catch (e) {} });
         unsubscribers = [];
         isCloudConnected = false;
-        cloudSyncStatusText = navigator.onLine ? 'جاري الاتصال بـ Firebase...' : 'وضع الأوفلاين (كاش محلي)';
-        updateCloudStatusUI();
 
         if (fbApp) {
           try { await deleteApp(fbApp); } catch (e) {}
@@ -1306,16 +1160,13 @@
           db = null;
         }
 
-        const fbConfig = getActiveFirebaseConfig();
+        const fbConfig = { ...FIREBASE_PROJECT_CONFIG };
         if (!fbConfig || !fbConfig.apiKey || !fbConfig.projectId) {
-          cloudSyncStatusText = 'ينقصه إعداد Firebase';
-          updateCloudStatusUI();
           return;
         }
 
         fbApp = initializeApp(fbConfig, 'labtek-primary-app');
 
-        // تفعيل الكاش الدائم في IndexedDB لدعم العمل الكامل أوفلاين ومزامنة البيانات تلقائياً
         db = initializeFirestore(fbApp, {
           localCache: persistentLocalCache({
             tabManager: persistentMultipleTabManager()
@@ -1324,31 +1175,25 @@
 
         auth = getAuth(fbApp);
 
-        // تسجيل المستمعين الفوريين مباشرة (يقرأ من الكاش المحلي فوراً في حالة الأوفلاين ثم يزامن مع السحابة)
+        if (navigator.onLine) {
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            const cred = await signInWithCustomToken(auth, __initial_auth_token);
+            cloudUser = cred.user;
+          } else {
+            const cred = await signInAnonymously(auth);
+            cloudUser = cred.user;
+          }
+        }
+
         attachFirestoreListeners();
 
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          const cred = await signInWithCustomToken(auth, __initial_auth_token);
-          cloudUser = cred.user;
-        } else {
-          const cred = await signInAnonymously(auth);
-          cloudUser = cred.user;
+        if (cloudUser) {
+          isCloudConnected = true;
         }
-
-        if (!cloudUser) {
-          cloudSyncStatusText = 'كاش محلي (بانتظار المصادقة)';
-          updateCloudStatusUI();
-          return;
-        }
-
-        isCloudConnected = true;
-        cloudSyncStatusText = 'متصل بـ Firebase';
-        updateCloudStatusUI();
       } catch (err) {
         console.warn('Firebase init / offline mode:', err);
         isCloudConnected = false;
-        cloudSyncStatusText = navigator.onLine ? 'كاش مؤقت (تعذر الاتصال)' : 'وضع الأوفلاين (حفظ محلي)';
-        updateCloudStatusUI();
+        if (db) attachFirestoreListeners();
       }
     }
 
@@ -1382,8 +1227,6 @@
           refreshAllUI();
         }, (err) => {
           console.warn(`Cloud listener error (${colName}):`, err);
-          cloudSyncStatusText = 'وضع الكاش المؤقت';
-          updateCloudStatusUI();
         });
         unsubscribers.push(unsub);
       });
@@ -1409,7 +1252,6 @@
       }
       try {
         const ref = doc(db, 'artifacts', appId, 'public', 'data', colName, String(docId));
-        // Firestore يخزن العملية في IndexedDB فوراً عند انقطاع الإنترنت ويرفعها تلقائياً فور عودته
         setDoc(ref, data).catch((e) => {
           console.warn(`Queued/error cloud write (${colName}/${docId}):`, e);
         });
@@ -1547,8 +1389,6 @@
       if (clearAuditBtn) clearAuditBtn.classList.toggle('hidden', !isAdmin);
 
       applyShopSettingsUI();
-      populateFirebaseConfigForm();
-      updateCloudStatusUI();
       refreshAllUI();
       if (window.lucide) window.lucide.createIcons();
     }
@@ -2977,7 +2817,9 @@
         default: return 'bg-slate-100 text-slate-700 border-slate-200';
       }
     }
+
     window.renderAuditLog = renderAuditLog;
+
     function renderAuditLog() {
       if (!currentUser || currentUser.role !== 'مدير') return;
 
@@ -3167,7 +3009,6 @@
     // ==================== INITIALIZATION ====================
     (async function bootstrapApp() {
       applyShopSettingsUI();
-      populateFirebaseConfigForm();
       await initCloudSync();
       try {
         const savedSession = sessionStorage.getItem(SESSION_KEY);
