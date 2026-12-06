@@ -1081,7 +1081,17 @@
   <script type="module">
     import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import {
+      initializeFirestore,
+      persistentLocalCache,
+      persistentMultipleTabManager,
+      doc,
+      setDoc,
+      deleteDoc,
+      onSnapshot,
+      collection,
+      waitForPendingWrites
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     // ==================== EASY FIREBASE PROJECT CONFIGURATION ====================
     // عدّل بيانات مشروع Firebase هنا مباشرة أو من تبويب "بيانات المحل و Firebase" داخل النظام
@@ -1095,7 +1105,7 @@
       measurementId: 'G-KGYNSCKSST5'
     };
 
-    // ==================== STATE & CLOUD-FIRST STORAGE ENGINE ====================
+    // ==================== STATE & OFFLINE-FIRST CLOUD STORAGE ENGINE ====================
     const CACHE_STORAGE_KEY = 'labtek_cloud_cache_v3';
     const SESSION_KEY = 'repair_shop_pos_v2_session';
     const CUSTOM_FB_CONFIG_KEY = 'labtek_custom_firebase_cfg_v3';
@@ -1192,12 +1202,17 @@
     }
 
     function updateCloudStatusUI() {
+      const online = navigator.onLine;
       const badges = document.querySelectorAll('.cloud-status-badge');
       badges.forEach(badge => {
-        if (isCloudConnected) {
+        if (!online) {
+          badge.className = badge.className
+            .replace(/bg-\S+|text-\S+/g, '') + ' bg-amber-500/15 text-amber-700 border border-amber-500/30';
+          badge.innerHTML = `<i class="fa-solid fa-wifi-slash ml-1"></i><span>أوفلاين (حفظ محلي ومزامنة تلقائية)</span>`;
+        } else if (isCloudConnected) {
           badge.className = badge.className
             .replace(/bg-\S+|text-\S+/g, '') + ' bg-emerald-500/15 text-emerald-600 border border-emerald-500/30';
-          badge.innerHTML = `<i class="fa-solid fa-cloud-check ml-1"></i><span>سحابي (${escapeHTML(getActiveFirebaseConfig().projectId)})</span>`;
+          badge.innerHTML = `<i class="fa-solid fa-cloud-check ml-1"></i><span>سحابي + أوفلاين (${escapeHTML(getActiveFirebaseConfig().projectId)})</span>`;
         } else {
           badge.className = badge.className
             .replace(/bg-\S+|text-\S+/g, '') + ' bg-amber-500/15 text-amber-700 border border-amber-500/30';
@@ -1206,7 +1221,28 @@
       });
     }
 
-    // ==================== FIREBASE CLOUD PRIMARY ENGINE ====================
+    // ==================== ONLINE / OFFLINE NETWORK LISTENERS ====================
+    window.addEventListener('offline', () => {
+      updateCloudStatusUI();
+      showToast('انقطع الاتصال بالإنترنت — النظام يعمل أوفلاين وسيتم رفع البيانات تلقائياً عند العودة', 'info');
+    });
+
+    window.addEventListener('online', async () => {
+      updateCloudStatusUI();
+      if (!isCloudConnected || !db) {
+        await initCloudSync();
+      }
+      if (db) {
+        try {
+          await waitForPendingWrites(db);
+          showToast('عاد الإنترنت — تمت مزامنة ورفع جميع العمليات المحفوظة أوفلاين إلى Firebase', 'success');
+        } catch (e) {
+          console.warn('Pending writes sync warning:', e);
+        }
+      }
+    });
+
+    // ==================== FIREBASE CLOUD + OFFLINE PERSISTENCE ENGINE ====================
     function getActiveFirebaseConfig() {
       try {
         const customRaw = localStorage.getItem(CUSTOM_FB_CONFIG_KEY);
@@ -1261,12 +1297,13 @@
         unsubscribers.forEach(unsub => { try { unsub(); } catch (e) {} });
         unsubscribers = [];
         isCloudConnected = false;
-        cloudSyncStatusText = 'جاري الاتصال بـ Firebase...';
+        cloudSyncStatusText = navigator.onLine ? 'جاري الاتصال بـ Firebase...' : 'وضع الأوفلاين (كاش محلي)';
         updateCloudStatusUI();
 
         if (fbApp) {
           try { await deleteApp(fbApp); } catch (e) {}
           fbApp = null;
+          db = null;
         }
 
         const fbConfig = getActiveFirebaseConfig();
@@ -1277,8 +1314,18 @@
         }
 
         fbApp = initializeApp(fbConfig, 'labtek-primary-app');
-        db = getFirestore(fbApp);
+
+        // تفعيل الكاش الدائم في IndexedDB لدعم العمل الكامل أوفلاين ومزامنة البيانات تلقائياً
+        db = initializeFirestore(fbApp, {
+          localCache: persistentLocalCache({
+            tabManager: persistentMultipleTabManager()
+          })
+        });
+
         auth = getAuth(fbApp);
+
+        // تسجيل المستمعين الفوريين مباشرة (يقرأ من الكاش المحلي فوراً في حالة الأوفلاين ثم يزامن مع السحابة)
+        attachFirestoreListeners();
 
         if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
           const cred = await signInWithCustomToken(auth, __initial_auth_token);
@@ -1289,7 +1336,7 @@
         }
 
         if (!cloudUser) {
-          cloudSyncStatusText = 'فشل مصادقة السحابة (كاش محلي)';
+          cloudSyncStatusText = 'كاش محلي (بانتظار المصادقة)';
           updateCloudStatusUI();
           return;
         }
@@ -1297,89 +1344,90 @@
         isCloudConnected = true;
         cloudSyncStatusText = 'متصل بـ Firebase';
         updateCloudStatusUI();
-
-        // Cloud-first real-time listeners: Firestore is the authoritative source
-        const collectionsToSync = ['products', 'repairs', 'invoices', 'staff', 'auditLogs'];
-        collectionsToSync.forEach((colName) => {
-          const colRef = collection(db, 'artifacts', appId, 'public', 'data', colName);
-          const unsub = onSnapshot(colRef, (snapshot) => {
-            const items = [];
-            snapshot.forEach(d => items.push(d.data()));
-
-            if (colName === 'auditLogs') {
-              items.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
-            } else if (colName === 'invoices') {
-              items.sort((a, b) => new Date(b.date) - new Date(a.date));
-            }
-
-            if (!snapshot.empty) {
-              appState[colName] = items;
-            } else if (colName === 'staff') {
-              // Ensure default admin exists in cloud on first boot if staff collection is empty
-              const adminDoc = defaultData.staff[0];
-              appState.staff = [adminDoc];
-              setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'staff', adminDoc.id), adminDoc).catch(() => {});
-            } else {
-              appState[colName] = [];
-            }
-
-            saveCacheState();
-            refreshAllUI();
-          }, (err) => {
-            console.warn(`Cloud listener error (${colName}):`, err);
-            cloudSyncStatusText = 'وضع الكاش المؤقت';
-            updateCloudStatusUI();
-          });
-          unsubscribers.push(unsub);
-        });
-
-        const settingsDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'meta', 'settings');
-        const unsubSettings = onSnapshot(settingsDocRef, (snap) => {
-          if (snap.exists()) {
-            appState.settings = { ...defaultData.settings, ...snap.data() };
-            saveCacheState();
-            applyShopSettingsUI();
-          } else {
-            setDoc(settingsDocRef, appState.settings).catch(() => {});
-          }
-        }, () => {});
-        unsubscribers.push(unsubSettings);
       } catch (err) {
-        console.error('Firebase init error:', err);
+        console.warn('Firebase init / offline mode:', err);
         isCloudConnected = false;
-        cloudSyncStatusText = 'كاش مؤقت (تعذر الاتصال)';
+        cloudSyncStatusText = navigator.onLine ? 'كاش مؤقت (تعذر الاتصال)' : 'وضع الأوفلاين (حفظ محلي)';
         updateCloudStatusUI();
       }
     }
 
-    async function saveToCloud(colName, docId, data) {
-      // Update local cache as backup and write to Firebase Firestore as primary store
+    function attachFirestoreListeners() {
+      if (!db) return;
+
+      const collectionsToSync = ['products', 'repairs', 'invoices', 'staff', 'auditLogs'];
+      collectionsToSync.forEach((colName) => {
+        const colRef = collection(db, 'artifacts', appId, 'public', 'data', colName);
+        const unsub = onSnapshot(colRef, (snapshot) => {
+          const items = [];
+          snapshot.forEach(d => items.push(d.data()));
+
+          if (colName === 'auditLogs') {
+            items.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+          } else if (colName === 'invoices') {
+            items.sort((a, b) => new Date(b.date) - new Date(a.date));
+          }
+
+          if (!snapshot.empty) {
+            appState[colName] = items;
+          } else if (colName === 'staff') {
+            const adminDoc = defaultData.staff[0];
+            appState.staff = [adminDoc];
+            setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'staff', adminDoc.id), adminDoc).catch(() => {});
+          } else if (!snapshot.metadata.fromCache) {
+            appState[colName] = [];
+          }
+
+          saveCacheState();
+          refreshAllUI();
+        }, (err) => {
+          console.warn(`Cloud listener error (${colName}):`, err);
+          cloudSyncStatusText = 'وضع الكاش المؤقت';
+          updateCloudStatusUI();
+        });
+        unsubscribers.push(unsub);
+      });
+
+      const settingsDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'meta', 'settings');
+      const unsubSettings = onSnapshot(settingsDocRef, (snap) => {
+        if (snap.exists()) {
+          appState.settings = { ...defaultData.settings, ...snap.data() };
+          saveCacheState();
+          applyShopSettingsUI();
+        } else if (!snap.metadata.fromCache) {
+          setDoc(settingsDocRef, appState.settings).catch(() => {});
+        }
+      }, () => {});
+      unsubscribers.push(unsubSettings);
+    }
+
+    function saveToCloud(colName, docId, data) {
       saveCacheState();
-      if (!isCloudConnected || !db || !cloudUser) {
-        showToast('تم الحفظ في الكاش المؤقت وسيتم رفعه عند توفر اتصال Firebase', 'info');
+      if (!db) {
+        showToast('تم الحفظ محلياً وسيتم رفعه عند تهيئة الاتصال', 'info');
         return;
       }
       try {
         const ref = doc(db, 'artifacts', appId, 'public', 'data', colName, String(docId));
-        await setDoc(ref, data);
+        // Firestore يخزن العملية في IndexedDB فوراً عند انقطاع الإنترنت ويرفعها تلقائياً فور عودته
+        setDoc(ref, data).catch((e) => {
+          console.warn(`Queued/error cloud write (${colName}/${docId}):`, e);
+        });
       } catch (e) {
         console.error(`Cloud write error (${colName}/${docId}):`, e);
-        showToast('تعذر الحفظ المباشر على Firebase، تم الإبقاء في الكاش المؤقت', 'error');
       }
     }
 
-    async function deleteFromCloud(colName, docId) {
+    function deleteFromCloud(colName, docId) {
       saveCacheState();
-      if (!isCloudConnected || !db || !cloudUser) {
-        showToast('تم الحذف محلياً وسيتم تطبيقه على Firebase عند الاتصال', 'info');
-        return;
-      }
+      if (!db) return;
       try {
         const ref = doc(db, 'artifacts', appId, 'public', 'data', colName, String(docId));
-        await deleteDoc(ref);
+        deleteDoc(ref).catch((e) => {
+          console.warn(`Queued/error cloud delete (${colName}/${docId}):`, e);
+        });
       } catch (e) {
         console.error(`Cloud delete error (${colName}/${docId}):`, e);
-        showToast('تعذر الحذف المباشر من Firebase', 'error');
       }
     }
 
@@ -1564,7 +1612,7 @@
       document.getElementById('setting-shop-footer').value = s.shopFooter || '';
     }
 
-    document.getElementById('shop-settings-form').addEventListener('submit', async (e) => {
+    document.getElementById('shop-settings-form').addEventListener('submit', (e) => {
       e.preventDefault();
       const oldName = appState.settings.shopName;
       appState.settings = {
@@ -1575,13 +1623,11 @@
       };
       saveCacheState();
       applyShopSettingsUI();
-      if (isCloudConnected && db && cloudUser) {
-        try {
-          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'meta', 'settings'), appState.settings);
-        } catch (err) {}
+      if (db) {
+        setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'meta', 'settings'), appState.settings).catch(() => {});
       }
       recordAuditLog('إعدادات المحل', 'تعديل', `تحديث بيانات المحل (${oldName} ⬅️ ${appState.settings.shopName})`);
-      showToast('تم حفظ بيانات المحل على Firebase بنجاح');
+      showToast(navigator.onLine ? 'تم حفظ بيانات المحل على Firebase بنجاح' : 'تم حفظ بيانات المحل محلياً وسيتم رفعها عند عودة الإنترنت');
     });
 
     // ==================== INVENTORY MANAGEMENT ====================
@@ -1639,7 +1685,7 @@
           'تعديل',
           `تعديل الصنف "${productObj.name}" (${productObj.sku}) | السعر: ${old.price} ⬅️ ${productObj.price} ج.م | الكمية: ${old.stock} ⬅️ ${productObj.stock}`
         );
-        showToast('تم تحديث بيانات المنتج على Firebase');
+        showToast(navigator.onLine ? 'تم تحديث بيانات المنتج على Firebase' : 'تم تحديث المنتج محلياً وسيتم رفعه عند الاتصال');
       } else {
         appState.products.unshift(productObj);
         recordAuditLog(
@@ -1647,7 +1693,7 @@
           'إضافة',
           `إضافة منتج جديد للمخزون: "${productObj.name}" (${productObj.sku}) | التصنيف: ${productObj.category} | السعر: ${productObj.price} ج.م | الكمية: ${productObj.stock}`
         );
-        showToast('تم إضافة المنتج إلى Firebase');
+        showToast(navigator.onLine ? 'تم إضافة المنتج إلى Firebase' : 'تم حفظ المنتج أوفلاين وسيتم رفعه تلقائياً');
       }
 
       saveToCloud('products', productObj.id, productObj);
@@ -1883,7 +1929,7 @@
           'تعديل',
           `تعديل تذكرة الصيانة (${repairObj.ticketNumber}) للعميل "${repairObj.customerName}" - الجهاز: ${repairObj.deviceModel} | الحالة: ${existingObj.status} ⬅️ ${repairObj.status} | التكلفة: ${existingObj.cost} ⬅️ ${repairObj.cost} ج.م`
         );
-        showToast('تم تحديث بيانات تذكرة الصيانة على Firebase');
+        showToast(navigator.onLine ? 'تم تحديث بيانات تذكرة الصيانة على Firebase' : 'تم تحديث التذكرة محلياً وسيتم رفعها عند الاتصال');
       } else {
         appState.repairs.unshift(repairObj);
         recordAuditLog(
@@ -1891,7 +1937,7 @@
           'إضافة',
           `استلام جهاز صيانة جديد برقم تذكرة (${repairObj.ticketNumber}) | العميل: "${repairObj.customerName}" (${repairObj.customerPhone}) | الجهاز: ${repairObj.deviceModel} | العطل: ${repairObj.fault} | التكلفة: ${repairObj.cost} ج.م (عربون: ${repairObj.deposit} ج.م)`
         );
-        showToast(`تم تسجيل استلام الجهاز برقم تذكرة ${ticketNum} على Firebase`);
+        showToast(navigator.onLine ? `تم تسجيل استلام الجهاز برقم تذكرة ${ticketNum} على Firebase` : `تم تسجيل التذكرة ${ticketNum} أوفلاين وسيتم رفعها عند الاتصال`);
       }
 
       saveToCloud('repairs', repairObj.id, repairObj);
@@ -2396,7 +2442,7 @@
 
       clearPosCart();
       refreshAllUI();
-      showToast(`تم إصدار الفاتورة ${invoiceNum} وحفظها على Firebase`);
+      showToast(navigator.onLine ? `تم إصدار الفاتورة ${invoiceNum} وحفظها على Firebase` : `تم إصدار الفاتورة ${invoiceNum} أوفلاين وستُرفع تلقائياً عند الاتصال`);
 
       if (sendWhatsAppAfter) {
         sendInvoiceWhatsApp(invoiceObj.id);
@@ -2825,7 +2871,7 @@
           'تعديل',
           `تعديل حساب الموظف "${staffObj.fullName}" (${staffObj.username}) | الصلاحية: ${old.role} ⬅️ ${staffObj.role} | الحالة: ${staffObj.active ? 'نشط' : 'موقوف'}`
         );
-        showToast('تم تحديث بيانات الموظف على Firebase');
+        showToast(navigator.onLine ? 'تم تحديث بيانات الموظف على Firebase' : 'تم تحديث بيانات الموظف محلياً');
       } else {
         appState.staff.push(staffObj);
         recordAuditLog(
@@ -2833,7 +2879,7 @@
           'إضافة',
           `إنشاء حساب موظف جديد: "${staffObj.fullName}" (اسم الدخول: ${staffObj.username}) بصلاحية (${staffObj.role})`
         );
-        showToast('تم إنشاء حساب الموظف على Firebase بنجاح');
+        showToast(navigator.onLine ? 'تم إنشاء حساب الموظف على Firebase بنجاح' : 'تم إنشاء حساب الموظف محلياً');
       }
 
       saveToCloud('staff', staffObj.id, staffObj);
