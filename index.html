@@ -210,6 +210,11 @@
           <span>سجل الفواتير</span>
         </button>
 
+        <button type="button" onclick="printBlankStatementA4()" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition text-slate-300 hover:bg-slate-800 hover:text-white">
+          <i class="fa-solid fa-file-lines w-5 text-center text-sky-400"></i>
+          <span>بيان فارغ للطباعة (A4)</span>
+        </button>
+
         <button data-tab="staff" id="nav-staff-btn" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition text-slate-300 hover:bg-slate-800 hover:text-white">
           <i class="fa-solid fa-users-gear w-5 text-center"></i>
           <span>حسابات الموظفين</span>
@@ -260,53 +265,53 @@
               <i class="fa-solid fa-laptop text-base"></i>
               <span>إضافة لاب توب / منتج</span>
             </button>
+            <button type="button" onclick="printBlankStatementA4()" class="px-4 py-2.5 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-sm font-bold shadow-sm transition flex items-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-print text-base"></i>
+              <span>طباعة بيان فارغ</span>
+            </button>
           </div>
         </div>
 
-        <!-- Metrics Grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-          <!-- Today's Sales -->
+        <!-- KPI Stats Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
             <div>
-              <p class="text-xs font-bold text-slate-500 mb-1">مبيعات اليوم</p>
-              <h3 id="stat-today-sales" class="text-2xl font-extrabold text-slate-800">0 ج.م</h3>
-              <p id="stat-today-invoices" class="text-xs text-emerald-600 font-semibold mt-1">0 فواتير اليوم</p>
+              <p class="text-xs font-bold text-slate-500">مبيعات اليوم</p>
+              <h3 id="stat-today-sales" class="text-2xl font-extrabold text-emerald-600 mt-1">0 ج.م</h3>
+              <p id="stat-today-invoices" class="text-[11px] text-slate-400 mt-1">0 فواتير اليوم</p>
             </div>
             <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">
-              <i class="fa-solid fa-coins"></i>
+              <i class="fa-solid fa-sack-dollar"></i>
             </div>
           </div>
 
-          <!-- Active Repairs -->
           <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
             <div>
-              <p class="text-xs font-bold text-slate-500 mb-1">أجهزة لاب توب تحت الصيانة</p>
-              <h3 id="stat-active-repairs" class="text-2xl font-extrabold text-slate-800">0</h3>
-              <p class="text-xs text-amber-600 font-semibold mt-1">قيد الفحص والإصلاح</p>
+              <p class="text-xs font-bold text-slate-500">أجهزة تحت الصيانة</p>
+              <h3 id="stat-active-repairs" class="text-2xl font-extrabold text-amber-600 mt-1">0</h3>
+              <p class="text-[11px] text-slate-400 mt-1">قيد الفحص أو الإصلاح</p>
             </div>
             <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl">
-              <i class="fa-solid fa-laptop-medical"></i>
+              <i class="fa-solid fa-screwdriver-wrench"></i>
             </div>
           </div>
 
-          <!-- Ready for Pickup -->
           <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
             <div>
-              <p class="text-xs font-bold text-slate-500 mb-1">جاهز للتسليم</p>
-              <h3 id="stat-ready-repairs" class="text-2xl font-extrabold text-slate-800">0</h3>
-              <p class="text-xs text-indigo-600 font-semibold mt-1">بانتظار استلام العميل</p>
+              <p class="text-xs font-bold text-slate-500">جاهزة للتسليم</p>
+              <h3 id="stat-ready-repairs" class="text-2xl font-extrabold text-indigo-600 mt-1">0</h3>
+              <p class="text-[11px] text-slate-400 mt-1">تم الانتهاء من صيانتها</p>
             </div>
             <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl">
               <i class="fa-solid fa-circle-check"></i>
             </div>
           </div>
 
-          <!-- Low Stock Alerts -->
           <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
             <div>
-              <p class="text-xs font-bold text-slate-500 mb-1">نواقص المخزون</p>
-              <h3 id="stat-low-stock" class="text-2xl font-extrabold text-rose-600">0</h3>
-              <p class="text-xs text-slate-500 font-semibold mt-1">أصناف وصلت للحد الأدنى</p>
+              <p class="text-xs font-bold text-slate-500">نواقص المخزون</p>
+              <h3 id="stat-low-stock" class="text-2xl font-extrabold text-rose-600 mt-1">0</h3>
+              <p class="text-[11px] text-slate-400 mt-1">أصناف وصلت لحد التنبيه</p>
             </div>
             <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-xl">
               <i class="fa-solid fa-triangle-exclamation"></i>
@@ -314,25 +319,24 @@
           </div>
         </div>
 
-        <!-- Recent Activity Split -->
+        <!-- Dashboard Bottom Tables -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <!-- Recent Repairs -->
           <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
             <div class="p-4 border-b border-slate-100 flex items-center justify-between">
-              <h3 class="font-bold text-slate-800 flex items-center gap-2">
-                <i class="fa-solid fa-laptop text-indigo-600"></i>
-                <span>أحدث أجهزة اللاب توب المستلمة</span>
+              <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+                <i class="fa-solid fa-laptop-medical text-indigo-600"></i>
+                <span>أحدث أجهزة الصيانة</span>
               </h3>
               <button onclick="switchTab('repairs')" class="text-xs font-bold text-indigo-600 hover:underline">عرض الكل</button>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-right text-sm">
-                <thead class="bg-slate-50 text-slate-500 text-xs">
+                <thead class="bg-slate-50 text-slate-500 text-xs font-bold border-b border-slate-200">
                   <tr>
-                    <th class="py-3 px-4">رقم التذكرة</th>
-                    <th class="py-3 px-4">العميل والجهاز</th>
-                    <th class="py-3 px-4">الحالة</th>
-                    <th class="py-3 px-4">التكلفة</th>
+                    <th class="py-2.5 px-4">التذكرة</th>
+                    <th class="py-2.5 px-4">العميل والجهاز</th>
+                    <th class="py-2.5 px-4">الحالة</th>
+                    <th class="py-2.5 px-4">التكلفة</th>
                   </tr>
                 </thead>
                 <tbody id="dashboard-recent-repairs" class="divide-y divide-slate-100"></tbody>
@@ -340,23 +344,22 @@
             </div>
           </div>
 
-          <!-- Low Stock Products -->
           <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
             <div class="p-4 border-b border-slate-100 flex items-center justify-between">
-              <h3 class="font-bold text-slate-800 flex items-center gap-2">
-                <i class="fa-solid fa-boxes-packing text-rose-600"></i>
-                <span>تنبيهات نواقص اللاب توب والاكسسوارات</span>
+              <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+                <i class="fa-solid fa-boxes-stacked text-rose-600"></i>
+                <span>تنبيهات انخفاض المخزون</span>
               </h3>
               <button onclick="switchTab('inventory')" class="text-xs font-bold text-indigo-600 hover:underline">إدارة المخزون</button>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-right text-sm">
-                <thead class="bg-slate-50 text-slate-500 text-xs">
+                <thead class="bg-slate-50 text-slate-500 text-xs font-bold border-b border-slate-200">
                   <tr>
-                    <th class="py-3 px-4">المنتج</th>
-                    <th class="py-3 px-4">التصنيف</th>
-                    <th class="py-3 px-4">المتاح</th>
-                    <th class="py-3 px-4">سعر البيع</th>
+                    <th class="py-2.5 px-4">الصنف</th>
+                    <th class="py-2.5 px-4">التصنيف</th>
+                    <th class="py-2.5 px-4">المتاح</th>
+                    <th class="py-2.5 px-4">السعر</th>
                   </tr>
                 </thead>
                 <tbody id="dashboard-low-stock" class="divide-y divide-slate-100"></tbody>
@@ -371,107 +374,97 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h1 class="text-2xl font-extrabold text-slate-800">نقطة البيع وإصدار الفواتير</h1>
-            <p class="text-sm text-slate-500">إضافة إكسسوارات أو تذاكر صيانة جاهزة وإرسال الفاتورة عبر واتساب</p>
+            <p class="text-sm text-slate-500">بيع أجهزة اللاب توب والإكسسوارات أو تحصيل تذاكر الصيانة الجاهزة</p>
           </div>
-          <button onclick="clearPosCart()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-sm font-bold transition self-start">
-            <i class="fa-solid fa-rotate-left ml-1"></i> تفريغ الفاتورة
+          <button type="button" onclick="printBlankStatementA4()" class="px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-sm font-bold shadow-sm transition flex items-center gap-2 w-fit">
+            <i class="fa-solid fa-print"></i>
+            <span>طباعة بيان فارغ (A4)</span>
           </button>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <!-- Left: Catalog Selection (Products & Ready Repairs) -->
+          <!-- Catalog Side -->
           <div class="lg:col-span-7 space-y-4">
-            <!-- Search & Tabs -->
             <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs space-y-3">
               <div class="flex gap-2">
-                <button id="pos-source-products-btn" onclick="setPosSource('products')" class="flex-1 py-2 px-3 rounded-xl text-sm font-bold bg-indigo-600 text-white transition">
-                  <i class="fa-solid fa-laptop ml-1"></i> أجهزة اللاب توب والاكسسوارات
+                <button type="button" id="pos-source-products-btn" onclick="setPosSource('products')" class="flex-1 py-2 px-3 rounded-xl text-sm font-bold bg-indigo-600 text-white transition">
+                  <i class="fa-solid fa-laptop ml-1"></i> أجهزة واكسسوارات
                 </button>
-                <button id="pos-source-repairs-btn" onclick="setPosSource('repairs')" class="flex-1 py-2 px-3 rounded-xl text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
-                  <i class="fa-solid fa-wrench ml-1"></i> تذاكر الصيانة (للفوترة)
+                <button type="button" id="pos-source-repairs-btn" onclick="setPosSource('repairs')" class="flex-1 py-2 px-3 rounded-xl text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                  <i class="fa-solid fa-wrench ml-1"></i> تذاكر صيانة
                 </button>
               </div>
               <div class="relative">
-                <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-3 text-slate-400"></i>
-                <input type="text" id="pos-search-input" placeholder="ابحث بالاسم أو الباركود أو رقم تذكرة الصيانة..."
-                  class="w-full pr-10 pl-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                <span class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                </span>
+                <input type="text" id="pos-search-input" placeholder="ابحث بالاسم، الكود، أو رقم التذكرة..."
+                  class="w-full pr-10 pl-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-indigo-500">
               </div>
             </div>
 
-            <!-- Items Grid -->
             <div id="pos-items-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[540px] overflow-y-auto pr-1"></div>
           </div>
 
-          <!-- Right: Current Invoice Cart -->
+          <!-- Cart / Invoice Side -->
           <div class="lg:col-span-5">
-            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-md p-5 space-y-4 sticky top-6">
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-4 sticky top-4">
               <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h3 class="font-extrabold text-lg text-slate-800 flex items-center gap-2">
-                  <i class="fa-solid fa-file-invoice text-indigo-600"></i>
+                <h3 class="font-extrabold text-slate-800 flex items-center gap-2">
+                  <i class="fa-solid fa-cart-shopping text-indigo-600"></i>
                   <span>تفاصيل الفاتورة الحالية</span>
                 </h3>
-                <span id="pos-invoice-preview-num" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700">جديدة</span>
+                <button type="button" onclick="clearPosCart()" class="text-xs font-bold text-rose-600 hover:underline">إفراغ</button>
               </div>
 
-              <!-- Customer Info -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-xs font-bold text-slate-600 mb-1">اسم العميل</label>
-                  <input type="text" id="pos-customer-name" placeholder="عميل نقدي"
-                    class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-slate-600 mb-1">رقم الواتساب (اختياري)</label>
-                  <input type="tel" id="pos-customer-phone" placeholder="010xxxxxxxx"
-                    class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 outline-none dir-ltr text-right">
-                </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <input type="text" id="pos-customer-name" placeholder="اسم العميل (اختياري)"
+                  class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs outline-none focus:ring-2 focus:ring-indigo-500">
+                <input type="tel" id="pos-customer-phone" placeholder="رقم الواتساب (اختياري)"
+                  class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs outline-none focus:ring-2 focus:ring-indigo-500 dir-ltr text-right">
               </div>
 
-              <!-- Cart Items List -->
-              <div class="border border-slate-200 rounded-xl overflow-hidden">
-                <div class="max-h-56 overflow-y-auto divide-y divide-slate-100" id="pos-cart-list">
-                  <div class="p-6 text-center text-slate-400 text-sm">لم يتم إضافة أصناف للفاتورة بعد</div>
-                </div>
-              </div>
+              <div id="pos-cart-list" class="border border-slate-200 rounded-xl divide-y divide-slate-100 max-h-60 overflow-y-auto bg-slate-50/40"></div>
 
-              <!-- Totals & Payment -->
-              <div class="bg-slate-50 p-3.5 rounded-xl space-y-2.5 border border-slate-200/60">
-                <div class="flex justify-between text-sm text-slate-600">
+              <div class="space-y-2 pt-2 border-t border-slate-100 text-sm">
+                <div class="flex justify-between text-slate-600">
                   <span>المجموع الفرعي:</span>
                   <span id="pos-subtotal" class="font-bold">0.00 ج.م</span>
                 </div>
-                <div class="flex items-center justify-between text-sm text-slate-600">
-                  <span>الخصم (ج.م):</span>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-slate-600">الخصم (ج.م):</span>
                   <input type="number" id="pos-discount" min="0" value="0"
-                    class="w-24 px-2 py-1 bg-white border border-slate-300 rounded-lg text-left font-bold text-sm outline-none focus:border-indigo-500">
+                    class="w-28 px-2.5 py-1 bg-slate-50 border border-slate-200 rounded-lg text-left font-bold text-sm outline-none">
                 </div>
-                <div class="flex items-center justify-between text-sm text-slate-600">
-                  <span>المبلغ المدفوع:</span>
-                  <input type="number" id="pos-paid" min="0" placeholder="تلقائي"
-                    class="w-24 px-2 py-1 bg-white border border-slate-300 rounded-lg text-left font-bold text-sm outline-none focus:border-indigo-500">
-                </div>
-                <div class="flex items-center justify-between text-sm text-slate-600">
-                  <span>طريقة الدفع:</span>
-                  <select id="pos-payment-method" class="px-2.5 py-1 bg-white border border-slate-300 rounded-lg text-xs font-bold outline-none">
-                    <option value="كاش">كاش (نقدي)</option>
-                    <option value="انستاباي">انستاباي (InstaPay)</option>
-                    <option value="فودافون كاش">فودافون كاش</option>
-                    <option value="فيزا / بطاقة">فيزا / بطاقة بنكية</option>
-                  </select>
-                </div>
-                <div class="pt-2 border-t border-slate-200 flex justify-between items-center">
-                  <span class="font-extrabold text-slate-800">الإجمالي النهائي:</span>
-                  <span id="pos-total" class="text-xl font-extrabold text-indigo-600">0.00 ج.م</span>
+                <div class="flex justify-between text-base font-extrabold text-indigo-600 pt-2 border-t border-slate-200">
+                  <span>الإجمالي النهائي:</span>
+                  <span id="pos-total">0.00 ج.م</span>
                 </div>
               </div>
 
-              <!-- Submit Actions -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-                <button onclick="finalizeInvoice(false)" class="py-3 px-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-sm shadow-md transition flex items-center justify-center gap-2">
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-500 mb-1">المبلغ المدفوع</label>
+                  <input type="number" id="pos-paid" min="0" placeholder="كامل المبلغ"
+                    class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold outline-none">
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-500 mb-1">طريقة الدفع</label>
+                  <select id="pos-payment-method" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold outline-none">
+                    <option value="نقدي (كاش)">نقدي (كاش)</option>
+                    <option value="إنستاباي (InstaPay)">إنستاباي (InstaPay)</option>
+                    <option value="فودافون كاش">فودافون كاش</option>
+                    <option value="بطاقة بنكية (فيزا)">بطاقة بنكية (فيزا)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
+                <button type="button" onclick="finalizeInvoice(false)" class="py-3 px-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-sm transition flex items-center justify-center gap-2 shadow-sm">
                   <i class="fa-solid fa-print"></i>
-                  <span>حفظ وطباعة الفاتورة</span>
+                  <span>حفظ وطباعة</span>
                 </button>
-                <button onclick="finalizeInvoice(true)" class="py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-sm shadow-md transition flex items-center justify-center gap-2">
+                <button type="button" onclick="finalizeInvoice(true)" class="py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-sm transition flex items-center justify-center gap-2 shadow-sm">
                   <i class="fa-brands fa-whatsapp text-base"></i>
                   <span>حفظ وإرسال واتساب</span>
                 </button>
@@ -485,23 +478,24 @@
       <section id="tab-repairs" class="tab-content hidden space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 class="text-2xl font-extrabold text-slate-800">استلام وتسجيل أجهزة اللاب توب للصيانة</h1>
-            <p class="text-sm text-slate-500">متابعة حالة الإصلاح، طباعة إيصالات الاستلام، وإشعار العملاء عبر واتساب</p>
+            <h1 class="text-2xl font-extrabold text-slate-800">إدارة صيانة أجهزة اللاب توب</h1>
+            <p class="text-sm text-slate-500">متابعة تذاكر الصيانة، تحديث الحالات، وإرسال إشعارات الواتساب للعملاء</p>
           </div>
-          <button type="button" onclick="openRepairModal()" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-bold shadow-md transition flex items-center gap-2 self-start cursor-pointer">
-            <i class="fa-solid fa-laptop-medical text-base"></i>
+          <button type="button" onclick="openRepairModal()" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-bold shadow-sm transition flex items-center gap-2 w-fit">
+            <i class="fa-solid fa-plus"></i>
             <span>استلام لاب توب جديد</span>
           </button>
         </div>
 
-        <!-- Filters -->
-        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col md:flex-row gap-3">
+        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col sm:flex-row gap-3">
           <div class="relative flex-1">
-            <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-3 text-slate-400"></i>
-            <input type="text" id="repair-search" placeholder="بحث برقم التذكرة، اسم العميل، رقم الهاتف، أو موديل اللاب توب / السيريال..."
+            <span class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </span>
+            <input type="text" id="repair-search" placeholder="ابحث برقم التذكرة، اسم العميل، الهاتف، أو موديل اللاب توب..."
               class="w-full pr-10 pl-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-indigo-500">
           </div>
-          <select id="repair-status-filter" class="px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold text-slate-700 outline-none">
+          <select id="repair-status-filter" class="px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold outline-none">
             <option value="all">جميع الحالات</option>
             <option value="تم الاستلام">تم الاستلام</option>
             <option value="جاري الفحص/الصيانة">جاري الفحص/الصيانة</option>
@@ -511,17 +505,16 @@
           </select>
         </div>
 
-        <!-- Repairs Table -->
         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-right text-sm">
               <thead class="bg-slate-50 text-slate-600 text-xs font-bold border-b border-slate-200">
                 <tr>
-                  <th class="py-3.5 px-4">التذكرة</th>
-                  <th class="py-3.5 px-4">العميل والواتساب</th>
-                  <th class="py-3.5 px-4">الجهاز والعطل</th>
-                  <th class="py-3.5 px-4">التكلفة / العربون</th>
-                  <th class="py-3.5 px-4">حالة الصيانة</th>
+                  <th class="py-3.5 px-4">رقم التذكرة</th>
+                  <th class="py-3.5 px-4">العميل</th>
+                  <th class="py-3.5 px-4">اللاب توب والعطل</th>
+                  <th class="py-3.5 px-4">التكلفة والمتبقي</th>
+                  <th class="py-3.5 px-4">حالة الجهاز</th>
                   <th class="py-3.5 px-4">المستلم</th>
                   <th class="py-3.5 px-4 text-center">إجراءات</th>
                 </tr>
@@ -532,27 +525,34 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 4: INVENTORY & ACCESSORIES ==================== -->
+      <!-- ==================== TAB 4: INVENTORY & LAPTOPS ==================== -->
       <section id="tab-inventory" class="tab-content hidden space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 class="text-2xl font-extrabold text-slate-800">مخزون أجهزة اللاب توب والاكسسوارات</h1>
-            <p class="text-sm text-slate-500">تسجيل أجهزة اللاب توب (جديد/استيراد)، قطع الغيار والاكسسوارات ومراقبة الكميات</p>
+            <h1 class="text-2xl font-extrabold text-slate-800">المخزون وأجهزة اللاب توب والإكسسوارات</h1>
+            <p class="text-sm text-slate-500">إدارة الأصناف، الأسعار، والكميات المتاحة في المركز</p>
           </div>
-          <button onclick="openProductModal()" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-bold shadow-md transition flex items-center gap-2 self-start">
-            <i class="fa-solid fa-plus"></i>
-            <span>إضافة لاب توب / منتج</span>
-          </button>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="printInventoryReport()" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-sm font-bold shadow-sm transition flex items-center gap-2 w-fit">
+              <i class="fa-solid fa-print"></i>
+              <span>طباعة جرد المخزن</span>
+            </button>
+            <button type="button" onclick="openProductModal()" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-bold shadow-sm transition flex items-center gap-2 w-fit">
+              <i class="fa-solid fa-plus"></i>
+              <span>إضافة لاب توب / منتج</span>
+            </button>
+          </div>
         </div>
 
-        <!-- Search & Category Filter -->
-        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col md:flex-row gap-3">
+        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col sm:flex-row gap-3">
           <div class="relative flex-1">
-            <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-3 text-slate-400"></i>
-            <input type="text" id="inventory-search" placeholder="ابحث باسم أو موديل اللاب توب أو الإكسسوار أو الباركود..."
+            <span class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </span>
+            <input type="text" id="inventory-search" placeholder="ابحث باسم اللاب توب، الصنف، أو الكود..."
               class="w-full pr-10 pl-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-indigo-500">
           </div>
-          <select id="inventory-category-filter" class="px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold text-slate-700 outline-none">
+          <select id="inventory-category-filter" class="px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold outline-none">
             <option value="all">جميع التصنيفات</option>
             <option value="أجهزة لاب توب">أجهزة لاب توب</option>
             <option value="شواحن وبطاريات لاب توب">شواحن وبطاريات لاب توب</option>
@@ -564,14 +564,13 @@
           </select>
         </div>
 
-        <!-- Products Table -->
         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-right text-sm">
               <thead class="bg-slate-50 text-slate-600 text-xs font-bold border-b border-slate-200">
                 <tr>
-                  <th class="py-3.5 px-4">الكود / الباركود</th>
-                  <th class="py-3.5 px-4">اسم المنتج</th>
+                  <th class="py-3.5 px-4">الكود</th>
+                  <th class="py-3.5 px-4">اسم اللاب توب / الصنف</th>
                   <th class="py-3.5 px-4">التصنيف</th>
                   <th class="py-3.5 px-4">سعر الشراء</th>
                   <th class="py-3.5 px-4">سعر البيع</th>
@@ -590,13 +589,15 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h1 class="text-2xl font-extrabold text-slate-800">سجل الفواتير والمبيعات</h1>
-            <p class="text-sm text-slate-500">استعراض وطباعة الفواتير السابقة وإعادة إرسالها للعملاء عبر واتساب</p>
+            <p class="text-sm text-slate-500">عرض الفواتير السابقة، إعادة الطباعة، أو الإرسال للعميل عبر واتساب</p>
           </div>
         </div>
 
         <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs">
           <div class="relative">
-            <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-3 text-slate-400"></i>
+            <span class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </span>
             <input type="text" id="invoices-search" placeholder="ابحث برقم الفاتورة، اسم العميل، أو رقم الهاتف..."
               class="w-full pr-10 pl-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-indigo-500">
           </div>
@@ -608,9 +609,9 @@
               <thead class="bg-slate-50 text-slate-600 text-xs font-bold border-b border-slate-200">
                 <tr>
                   <th class="py-3.5 px-4">رقم الفاتورة</th>
-                  <th class="py-3.5 px-4">التاريخ والوقت</th>
+                  <th class="py-3.5 px-4">التاريخ</th>
                   <th class="py-3.5 px-4">العميل</th>
-                  <th class="py-3.5 px-4">عدد الأصناف</th>
+                  <th class="py-3.5 px-4">الأصناف</th>
                   <th class="py-3.5 px-4">الإجمالي</th>
                   <th class="py-3.5 px-4">طريقة الدفع</th>
                   <th class="py-3.5 px-4">البائع</th>
@@ -623,14 +624,14 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 6: STAFF ACCOUNTS ==================== -->
+      <!-- ==================== TAB 6: STAFF ACCOUNTS (ADMIN ONLY) ==================== -->
       <section id="tab-staff" class="tab-content hidden space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 class="text-2xl font-extrabold text-slate-800">إدارة حسابات الموظفين</h1>
-            <p class="text-sm text-slate-500">إضافة حسابات للموظفين وتعيين كلمات المرور والصلاحيات</p>
+            <h1 class="text-2xl font-extrabold text-slate-800">إدارة حسابات الموظفين والصلاحيات</h1>
+            <p class="text-sm text-slate-500">إضافة وتعديل حسابات الفنيين والكاشير والمديرين</p>
           </div>
-          <button onclick="openStaffModal()" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-bold shadow-md transition flex items-center gap-2 self-start">
+          <button type="button" onclick="openStaffModal()" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-bold shadow-sm transition flex items-center gap-2 w-fit">
             <i class="fa-solid fa-user-plus"></i>
             <span>إضافة موظف جديد</span>
           </button>
@@ -654,25 +655,49 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 7: GENERAL MANAGER AUDIT LOG ==================== -->
+      <!-- ==================== TAB 7: AUDIT LOG (ADMIN ONLY) ==================== -->
       <section id="tab-audit-log" class="tab-content hidden space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 class="text-2xl font-extrabold text-slate-800 flex items-center gap-2.5">
-              <i data-lucide="shield-check" class="w-7 h-7 text-indigo-600"></i>
-              <span>السجل التفصيلي لحركات النظام (خاص بالمدير العام)</span>
-            </h1>
-            <p class="text-sm text-slate-500 mt-1">مراقبة دقيقة لكافة العمليات التي يقوم بها الموظفون بالتاريخ والوقت والتفاصيل الكاملة</p>
+            <h1 class="text-2xl font-extrabold text-slate-800">سجل حركات النظام التفصيلي</h1>
+            <p class="text-sm text-slate-500">مراقبة كافة العمليات التي تمت على الفواتير، الصيانة، والمخزون بواسطة الموظفين</p>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button onclick="printAuditLogReport()" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-sm font-bold shadow-xs transition flex items-center gap-2">
-              <i data-lucide="printer" class="w-4 h-4"></i>
-              <span>طباعة تقرير السجل</span>
+            <button type="button" onclick="printAuditLogReport()" class="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-bold shadow-sm transition flex items-center gap-2">
+              <i class="fa-solid fa-print"></i>
+              <span>طباعة السجل</span>
             </button>
-            <button id="clear-audit-log-btn" onclick="openClearAuditModal()" class="px-4 py-2.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-sm font-bold shadow-xs transition flex items-center gap-2">
+            <button type="button" id="clear-audit-log-btn" onclick="openClearAuditModal()" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold shadow-sm transition flex items-center gap-2">
               <i class="fa-solid fa-trash-can"></i>
               <span>مسح السجل</span>
             </button>
+          </div>
+        </div>
+
+        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <input type="text" id="audit-search" oninput="renderAuditLog()" placeholder="بحث في التفاصيل أو اسم الموظف..."
+            class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs outline-none">
+          <select id="audit-filter-category" onchange="renderAuditLog()" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold outline-none">
+            <option value="all">جميع الأقسام</option>
+            <option value="فواتير ومبيعات">فواتير ومبيعات</option>
+            <option value="أجهزة الصيانة">أجهزة الصيانة</option>
+            <option value="المخزون والإكسسوارات">المخزون والإكسسوارات</option>
+            <option value="إدارة الموظفين">إدارة الموظفين</option>
+            <option value="تسجيل دخول/خروج">تسجيل دخول/خروج</option>
+            <option value="إعدادات المحل">إعدادات المحل</option>
+          </select>
+          <select id="audit-filter-type" onchange="renderAuditLog()" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold outline-none">
+            <option value="all">جميع أنواع الحركات</option>
+            <option value="إضافة">إضافة</option>
+            <option value="تعديل">تعديل</option>
+            <option value="حذف">حذف</option>
+            <option value="تغيير حالة">تغيير حالة</option>
+            <option value="طباعة/واتساب">طباعة/واتساب</option>
+            <option value="دخول/خروج">دخول/خروج</option>
+          </select>
+          <div class="flex gap-2">
+            <input type="date" id="audit-date-from" onchange="renderAuditLog()" class="w-1/2 px-2 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs outline-none" title="من تاريخ">
+            <input type="date" id="audit-date-to" onchange="renderAuditLog()" class="w-1/2 px-2 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs outline-none" title="إلى تاريخ">
           </div>
         </div>
 
@@ -1005,40 +1030,48 @@
     const _0x9f2a = 'eyJhcGlLZXkiOiJBSXphU3lCaUJBRFgxWGgtQU0teXhiaVdFRXZxWDRQaFBTbTlrellIIiwiYXV0aERvbWFpbiI6ImxhYi10ZWsuZmlyZWJhc2VhcHAuY29tIiwicHJvamVjdElkIjoibGFiLXRlayIsInN0b3JhZ2VCdWNrZXQiOiJsYWItdGVrLmZpcmViYXNlc3RvcmFnZS5hcHAiLCJtZXNzYWdpbmdTZW5kZXJJZCI6Ijk2MTk2NzM4NzM4OSIsImFwcElkIjoiMTo5NjE5NjczODczODk6d2ViOjUwMWRhODZmZmY3YjdlODlhMTg0OTQiLCJtZWFzdXJlbWVudElkIjoiRy1LR1lOU0NLU1Q1In0=';
     const defaultData = {
       settings: {
-        shopName: 'مركز صيانة وبيع اللاب توب والاكسسوارات',
+        shopName: 'مركز صيانة لاب تك',
         shopPhone: '01000000000',
-        shopAddress: 'الشارع الرئيسي - مول الكمبيوتر',
+        shopAddress: 'فرع المهندسين',
         shopFooter: 'يرجى الاحتفاظ بالإيصال عند الاستلام. الضمان يسري على قطع الغيار المستبدلة فقط.'
       },
       staff: [
         { id: 'staff-admin', fullName: 'المدير العام', username: 'admin', password: '1234', role: 'مدير', active: true }
       ],
       products: [
-        { id: 'prod-1', sku: 'LAP-101', name: 'لاب توب Dell Latitude 5420 - Core i7 / 16GB / 512SSD', category: 'أجهزة لاب توب', cost: 13500, price: 15800, stock: 4, minStock: 2 },
-        { id: 'prod-2', sku: 'LAP-102', name: 'لاب توب HP EliteBook 840 G8 - Core i5 / 16GB / 256SSD', category: 'أجهزة لاب توب', cost: 11200, price: 13200, stock: 3, minStock: 2 },
-        { id: 'prod-3', sku: 'CHG-201', name: 'شاحن لاب توب Dell أصلي 65W Type-C', category: 'شواحن وبطاريات لاب توب', cost: 450, price: 650, stock: 10, minStock: 3 },
-        { id: 'prod-4', sku: 'SSD-301', name: 'هارد Kingston NV2 500GB M.2 NVMe SSD', category: 'رامات وهاردات SSD', cost: 1250, price: 1550, stock: 6, minStock: 3 },
-        { id: 'prod-5', sku: 'ACC-401', name: 'شنطة لاب توب ظهر مقاومة للمياه 15.6 بوصة', category: 'شنط وحماية لاب توب', cost: 280, price: 420, stock: 2, minStock: 3 }
+        { id: 'prod-3206', sku: 'SKU-3206', name: 'caple printer 1.5', category: 'اكسسوارات متنوعة', cost: 30, price: 85, stock: 5, minStock: 1 },
+        { id: 'prod-1338', sku: 'SKU-1338', name: 'mouse rapoo n200', category: 'ماوس وكيبورد وسماعات', cost: 160, price: 225, stock: 2, minStock: 1 },
+        { id: 'prod-6721', sku: 'SKU-6721', name: 'raca usb 3.0 black', category: 'اكسسوارات متنوعة', cost: 150, price: 250, stock: 3, minStock: 1 },
+        { id: 'prod-1633', sku: 'SKU-1633', name: 'raca hdd typ-c usb 3.0', category: 'اكسسوارات متنوعة', cost: 175, price: 250, stock: 3, minStock: 1 },
+        { id: 'prod-2332', sku: 'SKU-2332', name: 'SATA/IDE USB 2.0', category: 'اكسسوارات متنوعة', cost: 550, price: 700, stock: 1, minStock: 1 },
+        { id: 'prod-8141', sku: 'SKU-8141', name: 'convert i lock', category: 'اكسسوارات متنوعة', cost: 60, price: 100, stock: 5, minStock: 1 },
+        { id: 'prod-1712', sku: 'SKU-1712', name: 'cleaner s', category: 'اكسسوارات متنوعة', cost: 65, price: 100, stock: 2, minStock: 1 },
+        { id: 'prod-6281', sku: 'SKU-6281', name: 'cleaner L', category: 'اكسسوارات متنوعة', cost: 85, price: 130, stock: 1, minStock: 1 },
+        { id: 'prod-4228', sku: 'SKU-4228', name: 'mouse 3100', category: 'ماوس وكيبورد وسماعات', cost: 100, price: 200, stock: 2, minStock: 1 },
+        { id: 'prod-2260', sku: 'SKU-2260', name: 'mouse gaming m100', category: 'ماوس وكيبورد وسماعات', cost: 65, price: 150, stock: 2, minStock: 1 },
+        { id: 'prod-3766', sku: 'SKU-3766', name: 'convert dis to hd', category: 'اكسسوارات متنوعة', cost: 65, price: 150, stock: 2, minStock: 1 },
+        { id: 'prod-8853', sku: 'SKU-8853', name: 'caple dis to viga', category: 'اكسسوارات متنوعة', cost: 95, price: 150, stock: 2, minStock: 1 },
+        { id: 'prod-3856', sku: 'SKU-3856', name: 'CAPLE HD1.5', category: 'اكسسوارات متنوعة', cost: 40, price: 110, stock: 5, minStock: 1 },
+        { id: 'prod-5935', sku: 'SKU-5935', name: 'hd caple 5m G.L', category: 'اكسسوارات متنوعة', cost: 250, price: 350, stock: 2, minStock: 1 },
+        { id: 'prod-4534', sku: 'SKU-4534', name: 'hd caple 3m G.L', category: 'اكسسوارات متنوعة', cost: 175, price: 250, stock: 2, minStock: 1 },
+        { id: 'prod-8818', sku: 'SKU-8818', name: 'hd caple 1.5m G.L', category: 'اكسسوارات متنوعة', cost: 135, price: 200, stock: 2, minStock: 1 },
+        { id: 'prod-6820', sku: 'SKU-6820', name: 'cover hard', category: 'اكسسوارات متنوعة', cost: 60, price: 150, stock: 5, minStock: 1 },
+        { id: 'prod-4607', sku: 'SKU-4607', name: 'raca hdd 2.5', category: 'اكسسوارات متنوعة', cost: 175, price: 250, stock: 3, minStock: 1 },
+        { id: 'prod-3860', sku: 'SKU-3860', name: 'speaker D7', category: 'اكسسوارات متنوعة', cost: 265, price: 450, stock: 1, minStock: 1 },
+        { id: 'prod-1374', sku: 'SKU-1374', name: 'kayboard flexible', category: 'ماوس وكيبورد وسماعات', cost: 165, price: 250, stock: 2, minStock: 1 },
+        { id: 'prod-1298', sku: 'SKU-1298', name: 'web camera', category: 'اكسسوارات متنوعة', cost: 450, price: 600, stock: 1, minStock: 1 },
+        { id: 'prod-3125', sku: 'SKU-3125', name: 'usb wifi 2.0', category: 'اكسسوارات متنوعة', cost: 150, price: 250, stock: 5, minStock: 1 },
+        { id: 'prod-1033', sku: 'SKU-1033', name: 'mouse rapoo n100', category: 'ماوس وكيبورد وسماعات', cost: 160, price: 225, stock: 2, minStock: 1 },
+        { id: 'prod-3103', sku: 'SKU-3103', name: 'mouse dell up 10', category: 'ماوس وكيبورد وسماعات', cost: 200, price: 275, stock: 2, minStock: 1 },
+        { id: 'prod-9949', sku: 'SKU-9949', name: 'mouse hp w10', category: 'ماوس وكيبورد وسماعات', cost: 100, price: 200, stock: 2, minStock: 1 },
+        { id: 'prod-8395', sku: 'SKU-8395', name: 'mouse hp x7800', category: 'ماوس وكيبورد وسماعات', cost: 100, price: 200, stock: 2, minStock: 1 },
+        { id: 'prod-9674', sku: 'SKU-9674', name: 'caple hdtv 1.5m', category: 'اكسسوارات متنوعة', cost: 65, price: 150, stock: 5, minStock: 1 },
+        { id: 'prod-2302', sku: 'SKU-2302', name: 'usb hub 3.0', category: 'اكسسوارات متنوعة', cost: 110, price: 200, stock: 5, minStock: 1 },
+        { id: 'prod-3330', sku: 'SKU-3330', name: 'usb3.0 sata', category: 'اكسسوارات متنوعة', cost: 135, price: 185, stock: 5, minStock: 1 },
+        { id: 'prod-4408', sku: 'SKU-4408', name: 'caddy hdd 12.7mm', category: 'قطع غيار لاب توب', cost: 60, price: 100, stock: 5, minStock: 1 },
+        { id: 'prod-2441', sku: 'SKU-2441', name: 'caddy hdd 9.5mm', category: 'قطع غيار لاب توب', cost: 60, price: 100, stock: 4, minStock: 1 }
       ],
-      repairs: [
-        {
-          id: 'rep-1001',
-          ticketNumber: 'R-1001',
-          customerName: 'محمد علي',
-          customerPhone: '01012345678',
-          deviceModel: 'Lenovo ThinkPad T480',
-          serial: 'PF-1A2B3C4D',
-          fault: 'تغيير كيبورد + تنظيف مروحة البروسيسور وتغيير معجون حراري',
-          accessories: 'بالشاحن الأصلي + شنطة',
-          status: 'جاهز للتسليم',
-          cost: 850,
-          deposit: 300,
-          deliveryDate: new Date().toISOString().split('T')[0],
-          createdAt: new Date().toISOString(),
-          createdBy: 'المدير العام',
-          invoiced: false
-        }
-      ],
+      repairs: [],
       invoices: [],
       auditLogs: []
     };
@@ -1463,13 +1496,110 @@
       showToast('تم حذف المنتج من المخزون', 'info');
     };
 
-    document.getElementById('inventory-search').addEventListener('input', renderInventory);
-    document.getElementById('inventory-category-filter').addEventListener('change', renderInventory);
+    window.printInventoryReport = function() {
+      const searchEl = document.getElementById('inventory-search');
+      const catEl = document.getElementById('inventory-category-filter');
+      const search = searchEl ? searchEl.value.trim().toLowerCase() : '';
+      const cat = catEl ? catEl.value : 'all';
+
+      const filtered = appState.products.filter(p => {
+        const matchSearch = p.name.toLowerCase().includes(search) || p.sku.toLowerCase().includes(search);
+        const matchCat = cat === 'all' || p.category === cat;
+        return matchSearch && matchCat;
+      });
+
+      const s = appState.settings;
+      const printArea = document.getElementById('print-area');
+      printArea.classList.remove('hidden');
+
+      let totalPieces = 0;
+      let totalCostValue = 0;
+      let totalSellValue = 0;
+
+      const rowsHtml = filtered.map((p, idx) => {
+        const qty = Number(p.stock) || 0;
+        const cost = Number(p.cost) || 0;
+        const price = Number(p.price) || 0;
+        totalPieces += qty;
+        totalCostValue += qty * cost;
+        totalSellValue += qty * price;
+
+        return `
+          <tr>
+            <td style="border: 1px solid #cbd5e1; padding: 7px; text-align: center;">${idx + 1}</td>
+            <td style="border: 1px solid #cbd5e1; padding: 7px; font-family: monospace; text-align: center;">${escapeHTML(p.sku)}</td>
+            <td style="border: 1px solid #cbd5e1; padding: 7px; font-weight: 700;">${escapeHTML(p.name)}</td>
+            <td style="border: 1px solid #cbd5e1; padding: 7px; text-align: center;">${escapeHTML(p.category)}</td>
+            <td style="border: 1px solid #cbd5e1; padding: 7px; text-align: center;">${formatCurrency(cost)}</td>
+            <td style="border: 1px solid #cbd5e1; padding: 7px; text-align: center; font-weight: 700;">${formatCurrency(price)}</td>
+            <td style="border: 1px solid #cbd5e1; padding: 7px; text-align: center; font-weight: 800; ${qty <= p.minStock ? 'color: #dc2626;' : ''}">${qty}</td>
+            <td style="border: 1px solid #cbd5e1; padding: 7px; text-align: center; font-weight: 700;">${formatCurrency(qty * price)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      printArea.innerHTML = `
+        <div dir="rtl" style="font-family: 'Cairo', sans-serif; padding: 16px; color: #0f172a;">
+          <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #0f172a; padding-bottom: 12px; margin-bottom: 16px;">
+            <div>
+              <h1 style="font-size: 20px; font-weight: 800; margin: 0;">تقرير جرد المخزون والأصناف</h1>
+              <p style="font-size: 13px; color: #475569; margin: 4px 0 0;">${escapeHTML(s.shopName)} | التصنيف: ${cat === 'all' ? 'جميع التصنيفات' : escapeHTML(cat)}</p>
+            </div>
+            <div style="text-align: left; font-size: 12px; color: #475569;">
+              <div>تاريخ الطباعة: ${new Date().toLocaleString('ar-EG')}</div>
+              <div>بواسطة: ${escapeHTML(currentUser ? currentUser.fullName : '')}</div>
+            </div>
+          </div>
+
+          <table style="width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 16px;">
+            <thead>
+              <tr style="background: #f1f5f9;">
+                <th style="border: 1px solid #cbd5e1; padding: 8px; width: 35px;">#</th>
+                <th style="border: 1px solid #cbd5e1; padding: 8px;">الكود</th>
+                <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: right;">اسم اللاب توب / الصنف</th>
+                <th style="border: 1px solid #cbd5e1; padding: 8px;">التصنيف</th>
+                <th style="border: 1px solid #cbd5e1; padding: 8px;">سعر الشراء</th>
+                <th style="border: 1px solid #cbd5e1; padding: 8px;">سعر البيع</th>
+                <th style="border: 1px solid #cbd5e1; padding: 8px;">الكمية</th>
+                <th style="border: 1px solid #cbd5e1; padding: 8px;">إجمالي البيع</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml || '<tr><td colspan="8" style="border: 1px solid #cbd5e1; padding: 14px; text-align: center;">لا توجد أصناف</td></tr>'}
+            </tbody>
+          </table>
+
+          <div style="display: flex; justify-content: space-between; background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 12px 16px; font-size: 13px; font-weight: 800;">
+            <div>عدد الأصناف: <span style="color: #4f46e5;">${filtered.length}</span></div>
+            <div>إجمالي القطع بالمخزن: <span style="color: #4f46e5;">${totalPieces} قطعة</span></div>
+            <div>إجمالي قيمة الشراء: <span>${formatCurrency(totalCostValue)}</span></div>
+            <div>إجمالي قيمة البيع: <span style="color: #059669;">${formatCurrency(totalSellValue)}</span></div>
+          </div>
+        </div>
+      `;
+
+      window.print();
+      setTimeout(() => printArea.classList.add('hidden'), 500);
+      recordAuditLog(
+        'المخزون والإكسسوارات',
+        'طباعة/واتساب',
+        `طباعة تقرير جرد المخزن (${filtered.length} صنف - إجمالي ${totalPieces} قطعة)`
+      );
+    };
+
+    const invSearchInput = document.getElementById('inventory-search');
+    const invCatFilter = document.getElementById('inventory-category-filter');
+    if (invSearchInput) invSearchInput.addEventListener('input', renderInventory);
+    if (invCatFilter) invCatFilter.addEventListener('change', renderInventory);
 
     function renderInventory() {
-      const search = document.getElementById('inventory-search').value.trim().toLowerCase();
-      const cat = document.getElementById('inventory-category-filter').value;
+      const searchEl = document.getElementById('inventory-search');
+      const catEl = document.getElementById('inventory-category-filter');
       const tbody = document.getElementById('inventory-table-body');
+      if (!tbody) return;
+
+      const search = searchEl ? searchEl.value.trim().toLowerCase() : '';
+      const cat = catEl ? catEl.value : 'all';
 
       const filtered = appState.products.filter(p => {
         const matchSearch = p.name.toLowerCase().includes(search) || p.sku.toLowerCase().includes(search);
@@ -1478,7 +1608,7 @@
       });
 
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400">لا توجد منتجات مطابقة للبحث</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400">لا توجد أصناف مطابقة للبحث</td></tr>`;
         return;
       }
 
@@ -1486,18 +1616,17 @@
         const isLow = p.stock <= p.minStock;
         return `
           <tr class="hover:bg-slate-50/80 transition">
-            <td class="py-3 px-4 font-mono text-xs text-slate-500">${escapeHTML(p.sku)}</td>
-            <td class="py-3 px-4 font-bold text-slate-800">${escapeHTML(p.name)}</td>
-            <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-semibold">${escapeHTML(p.category)}</span></td>
-            <td class="py-3 px-4 text-slate-500">${formatCurrency(p.cost)}</td>
-            <td class="py-3 px-4 font-bold text-indigo-600">${formatCurrency(p.price)}</td>
-            <td class="py-3 px-4">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold ${isLow ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">
-                ${p.stock} قطعة
-                ${isLow ? '<i class="fa-solid fa-triangle-exclamation"></i>' : ''}
+            <td class="py-3.5 px-4 font-mono text-xs text-slate-500">${escapeHTML(p.sku)}</td>
+            <td class="py-3.5 px-4 font-bold text-slate-800">${escapeHTML(p.name)}</td>
+            <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">${escapeHTML(p.category)}</span></td>
+            <td class="py-3.5 px-4 text-slate-500">${formatCurrency(p.cost)}</td>
+            <td class="py-3.5 px-4 font-extrabold text-indigo-600">${formatCurrency(p.price)}</td>
+            <td class="py-3.5 px-4">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold ${isLow ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">
+                ${p.stock} قطعة ${isLow ? '(منخفض)' : ''}
               </span>
             </td>
-            <td class="py-3 px-4 text-center">
+            <td class="py-3.5 px-4 text-center">
               <div class="inline-flex items-center gap-1.5">
                 <button onclick="openProductModal('${p.id}')" title="تعديل" class="p-2 rounded-lg bg-indigo-50 text-indigo-600 hover:bg-indigo-100 transition">
                   <i class="fa-solid fa-pen-to-square"></i>
@@ -1521,14 +1650,13 @@
     window.openRepairModal = function(repId = null) {
       const modal = document.getElementById('repair-modal');
       const form = document.getElementById('repair-form');
-      if (!modal || !form) return;
       form.reset();
       document.getElementById('rep-id').value = '';
 
       if (repId) {
         const r = appState.repairs.find(x => x.id === repId);
         if (r) {
-          document.getElementById('repair-modal-title').textContent = `تعديل تذكرة صيانة لاب توب (${r.ticketNumber})`;
+          document.getElementById('repair-modal-title').textContent = `تعديل تذكرة الصيانة (${r.ticketNumber})`;
           document.getElementById('rep-id').value = r.id;
           document.getElementById('rep-customer-name').value = r.customerName;
           document.getElementById('rep-customer-phone').value = r.customerPhone;
@@ -1543,7 +1671,8 @@
         }
       } else {
         document.getElementById('repair-modal-title').textContent = 'استلام لاب توب جديد للصيانة';
-        document.getElementById('rep-delivery-date').value = new Date().toISOString().split('T')[0];
+        const tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0];
+        document.getElementById('rep-delivery-date').value = tomorrow;
       }
       modal.classList.remove('hidden');
     };
@@ -1552,10 +1681,7 @@
       e.preventDefault();
       const existingId = document.getElementById('rep-id').value;
       const existingObj = existingId ? appState.repairs.find(x => x.id === existingId) : null;
-
-      const ticketNum = existingObj
-        ? existingObj.ticketNumber
-        : 'R-' + (1001 + appState.repairs.length + Math.floor(Math.random() * 90));
+      const ticketNum = existingObj ? existingObj.ticketNumber : 'R-' + (1001 + appState.repairs.length);
 
       const repairObj = {
         id: existingId || 'rep-' + Date.now(),
@@ -1565,7 +1691,7 @@
         deviceModel: document.getElementById('rep-device-model').value.trim(),
         serial: document.getElementById('rep-serial').value.trim(),
         fault: document.getElementById('rep-fault').value.trim(),
-        accessories: document.getElementById('rep-accessories').value.trim() || 'لا يوجد',
+        accessories: document.getElementById('rep-accessories').value.trim() || 'الجهاز فقط',
         status: document.getElementById('rep-status').value,
         cost: parseFloat(document.getElementById('rep-cost').value) || 0,
         deposit: parseFloat(document.getElementById('rep-deposit').value) || 0,
@@ -2235,8 +2361,130 @@
       );
     };
 
+    // ==================== BLANK STATEMENT (A4) PRINT ====================
+    window.printBlankStatementA4 = function() {
+      const s = appState.settings;
+      const printArea = document.getElementById('print-area');
+      printArea.classList.remove('hidden');
+
+      let emptyRows = '';
+      for (let i = 1; i <= 14; i++) {
+        const bg = i % 2 === 0 ? 'background-color: #f8fafc;' : '';
+        emptyRows += `
+          <tr style="${bg}">
+            <td style="border: 1.5px solid #94a3b8; height: 30px; text-align: center; font-weight: 700; color: #64748b; font-size: 13px;">${i}</td>
+            <td style="border: 1.5px solid #94a3b8; height: 30px;"></td>
+            <td style="border: 1.5px solid #94a3b8; height: 30px;"></td>
+            <td style="border: 1.5px solid #94a3b8; height: 30px;"></td>
+            <td style="border: 1.5px solid #94a3b8; height: 30px;"></td>
+          </tr>
+        `;
+      }
+
+      printArea.innerHTML = `
+        <div dir="rtl" style="width: 100%; max-width: 780px; margin: 0 auto; font-family: 'Cairo', sans-serif; color: #0f172a; background: #ffffff; padding: 12px;">
+          <!-- Header -->
+          <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #1e3a8a; padding-bottom: 12px; margin-bottom: 14px;">
+            <div>
+              <h1 style="font-size: 24px; font-weight: 900; color: #1e3a8a; margin: 0;">شركة لاب تك (LAB TEK)</h1>
+              <span style="display: inline-block; background: #eff6ff; color: #1d4ed8; font-weight: 800; font-size: 13px; padding: 2px 10px; border-radius: 6px; margin-top: 4px; border: 1px solid #bfdbfe;">فرع المهندسين</span>
+              <p style="font-size: 12px; color: #475569; margin: 5px 0 0; font-weight: 600;">${escapeHTML(s.shopAddress)} | هاتف: ${escapeHTML(s.shopPhone)}</p>
+            </div>
+            <div style="text-align: center; border: 2px solid #1e3a8a; padding: 8px 20px; border-radius: 10px; background: #f8fafc;">
+              <h2 style="font-size: 20px; font-weight: 900; color: #0f172a; margin: 0;">بيـــان</h2>
+              <span style="font-size: 11px; font-weight: 700; color: #64748b; letter-spacing: 1px;">STATEMENT</span>
+            </div>
+          </div>
+
+          <!-- Customer & Document Info -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 12px 16px; margin-bottom: 14px; font-size: 13px; font-weight: 700;">
+            <div style="display: flex; align-items: baseline; gap: 8px;">
+              <span>التاريخ:</span>
+              <div style="flex: 1; border-bottom: 1.5px dotted #64748b; height: 16px;"></div>
+            </div>
+            <div style="display: flex; align-items: baseline; gap: 8px;">
+              <span>رقم البيان:</span>
+              <div style="flex: 1; border-bottom: 1.5px dotted #64748b; height: 16px;"></div>
+            </div>
+            <div style="display: flex; align-items: baseline; gap: 8px;">
+              <span>السيد / الشركة:</span>
+              <div style="flex: 1; border-bottom: 1.5px dotted #64748b; height: 16px;"></div>
+            </div>
+            <div style="display: flex; align-items: baseline; gap: 8px;">
+              <span>رقم الهاتف:</span>
+              <div style="flex: 1; border-bottom: 1.5px dotted #64748b; height: 16px;"></div>
+            </div>
+            <div style="grid-column: span 2; display: flex; align-items: baseline; gap: 8px;">
+              <span>نوع الجهاز / السيريال (إن وجد):</span>
+              <div style="flex: 1; border-bottom: 1.5px dotted #64748b; height: 16px;"></div>
+            </div>
+          </div>
+
+          <!-- Empty Rows Table -->
+          <table style="width: 100%; border-collapse: collapse; margin-bottom: 14px;">
+            <thead>
+              <tr>
+                <th style="background: #1e3a8a; color: #fff; font-weight: 800; font-size: 13px; padding: 8px 6px; border: 1.5px solid #1e3a8a; width: 7%;">م</th>
+                <th style="background: #1e3a8a; color: #fff; font-weight: 800; font-size: 13px; padding: 8px 6px; border: 1.5px solid #1e3a8a; width: 53%;">البيـــان / الصنـــف / تفاصيل الصيانة</th>
+                <th style="background: #1e3a8a; color: #fff; font-weight: 800; font-size: 13px; padding: 8px 6px; border: 1.5px solid #1e3a8a; width: 12%;">الكمية</th>
+                <th style="background: #1e3a8a; color: #fff; font-weight: 800; font-size: 13px; padding: 8px 6px; border: 1.5px solid #1e3a8a; width: 14%;">سعر الوحدة</th>
+                <th style="background: #1e3a8a; color: #fff; font-weight: 800; font-size: 13px; padding: 8px 6px; border: 1.5px solid #1e3a8a; width: 14%;">الإجمالي</th>
+              </tr>
+            </thead>
+            <tbody>${emptyRows}</tbody>
+          </table>
+
+          <!-- Summary & Notes -->
+          <div style="display: flex; justify-content: space-between; gap: 16px; margin-bottom: 16px;">
+            <div style="flex: 1; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 10px 14px; background: #f8fafc;">
+              <h4 style="font-size: 12px; font-weight: 800; color: #1e3a8a; margin: 0 0 6px 0;">ملاحظات وشروط الضمان:</h4>
+              <div style="border-bottom: 1px dotted #94a3b8; height: 22px; margin-bottom: 4px;"></div>
+              <div style="border-bottom: 1px dotted #94a3b8; height: 22px; margin-bottom: 4px;"></div>
+              <div style="border-bottom: 1px dotted #94a3b8; height: 22px;"></div>
+            </div>
+            <div style="width: 230px; border: 2px solid #1e3a8a; border-radius: 10px; overflow: hidden;">
+              <div style="display: flex; justify-content: space-between; padding: 8px 12px; border-bottom: 1px solid #cbd5e1; font-size: 13px; font-weight: 800;">
+                <span>الإجمالي:</span><span></span>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding: 8px 12px; border-bottom: 1px solid #cbd5e1; font-size: 13px; font-weight: 800;">
+                <span>المدفوع / العربون:</span><span></span>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding: 8px 12px; background: #eff6ff; color: #1e3a8a; font-size: 15px; font-weight: 800;">
+                <span>المتبقي / الصافي:</span><span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Signatures -->
+          <div style="display: flex; justify-content: space-between; text-align: center; margin-top: 20px; padding: 0 20px;">
+            <div style="width: 170px;">
+              <p style="font-size: 13px; font-weight: 800; margin: 0 0 32px 0;">توقيع المستلم / العميل</p>
+              <div style="border-top: 1.5px solid #475569;"></div>
+            </div>
+            <div style="width: 170px;">
+              <p style="font-size: 13px; font-weight: 800; margin: 0 0 32px 0;">ختم وتوقيع شركة لاب تك</p>
+              <div style="border-top: 1.5px solid #475569;"></div>
+            </div>
+          </div>
+
+          <div style="margin-top: 18px; padding-top: 8px; border-top: 2px solid #e2e8f0; text-align: center; font-size: 11px; font-weight: 700; color: #475569;">
+            شركة لاب تك - فرع المهندسين | هذا البيان صالح للكتابة اليدوية ومعتمد بختم الشركة
+          </div>
+        </div>
+      `;
+
+      window.print();
+      setTimeout(() => printArea.classList.add('hidden'), 500);
+      recordAuditLog(
+        'فواتير ومبيعات',
+        'طباعة/واتساب',
+        'طباعة نموذج بيان فارغ (A4) - شركة لاب تك فرع المهندسين'
+      );
+    };
+
     // ==================== INVOICES HISTORY & DELETE INVOICE ====================
-    document.getElementById('invoices-search').addEventListener('input', renderInvoicesHistory);
+    const invoicesSearchInput = document.getElementById('invoices-search');
+    if (invoicesSearchInput) invoicesSearchInput.addEventListener('input', renderInvoicesHistory);
 
     window.promptDeleteInvoice = function(invId) {
       if (!currentUser || currentUser.role !== 'مدير') {
@@ -2309,8 +2557,10 @@
     };
 
     function renderInvoicesHistory() {
-      const search = document.getElementById('invoices-search').value.trim().toLowerCase();
+      const searchEl = document.getElementById('invoices-search');
+      const search = searchEl ? searchEl.value.trim().toLowerCase() : '';
       const tbody = document.getElementById('invoices-table-body');
+      if (!tbody) return;
       const isAdmin = currentUser && currentUser.role === 'مدير';
 
       const filtered = appState.invoices.filter(inv =>
@@ -2517,7 +2767,7 @@
         default: return 'bg-slate-100 text-slate-700 border-slate-200';
       }
     }
-
+    window.renderAuditLog = renderAuditLog;
     function renderAuditLog() {
       if (!currentUser || currentUser.role !== 'مدير') return;
 
@@ -2702,23 +2952,27 @@
       renderInventory();
       renderInvoicesHistory();
       renderStaff();
-      renderAuditLog();
+      if (currentUser && currentUser.role === 'مدير') {
+        renderAuditLog();
+      }
     }
 
-    // ==================== BOOTSTRAP ====================
-    window.addEventListener('DOMContentLoaded', () => {
+    // ==================== INITIALIZATION ====================
+    (function bootstrapApp() {
+      applyShopSettingsUI();
       initCloudSync();
-      if (window.lucide) window.lucide.createIcons();
-      const savedSession = sessionStorage.getItem(SESSION_KEY);
-      if (savedSession) {
-        try {
-          currentUser = JSON.parse(savedSession);
-          enterApp();
-        } catch (e) {
-          sessionStorage.removeItem(SESSION_KEY);
+      try {
+        const savedSession = sessionStorage.getItem(SESSION_KEY);
+        if (savedSession) {
+          const parsedUser = JSON.parse(savedSession);
+          const validUser = appState.staff.find(u => u.id === parsedUser.id && u.active);
+          if (validUser) {
+            currentUser = validUser;
+            enterApp();
+          }
         }
-      }
-    });
+      } catch (e) {}
+    })();
   </script>
 </body>
 </html>
