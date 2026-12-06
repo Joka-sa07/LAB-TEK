@@ -97,6 +97,10 @@
         </div>
         <h1 id="login-shop-title" class="text-2xl font-extrabold text-slate-800">مركز صيانة وبيع اللاب توب</h1>
         <p class="text-sm text-slate-500 mt-1">تسجيل الدخول إلى نظام الصيانة والمبيعات والمخزون</p>
+        <div class="mt-2 inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-600 cloud-status-badge">
+          <i class="fa-solid fa-cloud"></i>
+          <span>جاري التحقق من السحابة...</span>
+        </div>
       </div>
 
       <form id="login-form" class="space-y-4">
@@ -143,8 +147,8 @@
         <span id="mobile-shop-name" class="font-bold text-base truncate max-w-[180px]">مركز الصيانة الذكي</span>
       </div>
       <div class="flex items-center gap-2">
-        <span class="text-xs px-2.5 py-1 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 font-bold">
-          <i class="fa-solid fa-shield-halved ml-1"></i>نظام الإدارة
+        <span class="text-xs px-2.5 py-1 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 font-bold cloud-status-badge">
+          <i class="fa-solid fa-cloud ml-1"></i>Firebase
         </span>
       </div>
     </header>
@@ -171,14 +175,17 @@
       </div>
 
       <!-- Current User Profile Card -->
-      <div class="p-4 mx-3 mt-4 rounded-xl bg-slate-800/80 border border-slate-700/60 flex items-center gap-3">
-        <div class="w-10 h-10 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 flex items-center justify-center font-bold">
-          <i class="fa-solid fa-user-shield"></i>
+      <div class="p-4 mx-3 mt-4 rounded-xl bg-slate-800/80 border border-slate-700/60 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-3 overflow-hidden">
+          <div class="w-10 h-10 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 flex items-center justify-center font-bold shrink-0">
+            <i class="fa-solid fa-user-shield"></i>
+          </div>
+          <div class="overflow-hidden">
+            <p id="current-user-name" class="font-bold text-sm text-white truncate">المدير العام</p>
+            <span id="current-user-role" class="inline-block text-[11px] px-2 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 font-medium">مدير النظام</span>
+          </div>
         </div>
-        <div class="overflow-hidden">
-          <p id="current-user-name" class="font-bold text-sm text-white truncate">المدير العام</p>
-          <span id="current-user-role" class="inline-block text-[11px] px-2 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 font-medium">مدير النظام</span>
-        </div>
+        <span class="text-[10px] px-2 py-1 rounded-lg bg-slate-900/80 text-slate-300 font-bold shrink-0 cloud-status-badge">سحابي</span>
       </div>
 
       <!-- Nav Links -->
@@ -228,7 +235,7 @@
 
         <button data-tab="shop-settings" id="nav-settings-btn" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition text-slate-300 hover:bg-slate-800 hover:text-white">
           <i class="fa-solid fa-store w-5 text-center"></i>
-          <span>بيانات المحل والفواتير</span>
+          <span>بيانات المحل و Firebase</span>
         </button>
       </nav>
 
@@ -249,7 +256,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h1 class="text-2xl font-extrabold text-slate-800">لوحة التحكم والمتابعة</h1>
-            <p class="text-sm text-slate-500">نظرة شاملة على مبيعات اليوم، أجهزة الصيانة، وحالة المخزون</p>
+            <p class="text-sm text-slate-500">نظرة شاملة على مبيعات اليوم، أجهزة الصيانة، وحالة المخزون (مرجع سحابي Firebase)</p>
           </div>
           <!-- Quick Actions -->
           <div class="flex flex-wrap gap-2">
@@ -720,43 +727,103 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 8: SHOP INFO SETTINGS (ADMIN ONLY) ==================== -->
+      <!-- ==================== TAB 8: SHOP INFO & FIREBASE SETTINGS (ADMIN ONLY) ==================== -->
       <section id="tab-shop-settings" class="tab-content hidden space-y-6">
         <div>
-          <h1 class="text-2xl font-extrabold text-slate-800">بيانات المحل وترويسة الفواتير</h1>
-          <p class="text-sm text-slate-500">تخصيص اسم المحل ورقم الهاتف والعنوان الظاهر في الفواتير وإيصالات الصيانة</p>
+          <h1 class="text-2xl font-extrabold text-slate-800">بيانات المحل وإعدادات Firebase السحابية</h1>
+          <p class="text-sm text-slate-500">تخصيص بيانات الفواتير وتعديل بيانات مشروع Firebase بسهولة</p>
         </div>
 
-        <div class="max-w-2xl bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
-          <h3 class="font-bold text-lg text-slate-800 flex items-center gap-2 border-b border-slate-100 pb-3">
-            <i class="fa-solid fa-store text-indigo-600"></i>
-            <span>بيانات المركز / المحل</span>
-          </h3>
-          <form id="shop-settings-form" class="space-y-4">
-            <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">اسم المحل / المركز</label>
-              <input type="text" id="setting-shop-name" required
-                class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-indigo-500">
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+          <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
+            <h3 class="font-bold text-lg text-slate-800 flex items-center gap-2 border-b border-slate-100 pb-3">
+              <i class="fa-solid fa-store text-indigo-600"></i>
+              <span>بيانات المركز / المحل</span>
+            </h3>
+            <form id="shop-settings-form" class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">اسم المحل / المركز</label>
+                <input type="text" id="setting-shop-name" required
+                  class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-indigo-500">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">رقم هاتف المحل / الواتساب</label>
+                <input type="text" id="setting-shop-phone"
+                  class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-indigo-500">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">العنوان</label>
+                <input type="text" id="setting-shop-address"
+                  class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-indigo-500">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">ملاحظات أسفل الإيصال / الفاتورة</label>
+                <textarea id="setting-shop-footer" rows="2"
+                  class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+              </div>
+              <button type="submit" class="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-sm transition shadow-sm">
+                حفظ بيانات المحل
+              </button>
+            </form>
+          </div>
+
+          <!-- Easy Firebase Project Config Editor -->
+          <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <h3 class="font-bold text-lg text-slate-800 flex items-center gap-2">
+                <i class="fa-solid fa-fire text-amber-500"></i>
+                <span>بيانات مشروع Firebase (المرجع السحابي)</span>
+              </h3>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 cloud-status-badge">غير متصل</span>
             </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">رقم هاتف المحل / الواتساب</label>
-              <input type="text" id="setting-shop-phone"
-                class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-indigo-500">
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">العنوان</label>
-              <input type="text" id="setting-shop-address"
-                class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-indigo-500">
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">ملاحظات أسفل الإيصال / الفاتورة</label>
-              <textarea id="setting-shop-footer" rows="2"
-                class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
-            </div>
-            <button type="submit" class="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-sm transition shadow-sm">
-              حفظ التعديلات
-            </button>
-          </form>
+
+            <form id="firebase-config-form" class="space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1">Project ID</label>
+                  <input type="text" id="fb-project-id" required dir="ltr"
+                    class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1">API Key</label>
+                  <input type="text" id="fb-api-key" required dir="ltr"
+                    class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1">Auth Domain</label>
+                  <input type="text" id="fb-auth-domain" dir="ltr"
+                    class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1">Storage Bucket</label>
+                  <input type="text" id="fb-storage-bucket" dir="ltr"
+                    class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1">Messaging Sender ID</label>
+                  <input type="text" id="fb-sender-id" dir="ltr"
+                    class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1">App ID</label>
+                  <input type="text" id="fb-app-id" dir="ltr"
+                    class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2 pt-2">
+                <button type="submit" class="px-5 py-2.5 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-xl text-xs transition shadow-sm">
+                  حفظ وإعادة الاتصال بـ Firebase
+                </button>
+                <button type="button" onclick="resetFirebaseConfigToDefault()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs transition">
+                  استعادة الافتراضي من الكود
+                </button>
+              </div>
+            </form>
+          </div>
         </div>
       </section>
 
@@ -1012,22 +1079,36 @@
 
   <!-- Firebase & Application Logic -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // ==================== STATE & STORAGE ENGINE ====================
-    const STORAGE_KEY = 'repair_shop_pos_v2_data';
-    const SESSION_KEY = 'repair_shop_pos_v2_session';
-    const FB_CONFIG_KEY = 'repair_shop_pos_v2_firebase_cfg';
+    // ==================== EASY FIREBASE PROJECT CONFIGURATION ====================
+    // عدّل بيانات مشروع Firebase هنا مباشرة أو من تبويب "بيانات المحل و Firebase" داخل النظام
+    const FIREBASE_PROJECT_CONFIG = {
+      apiKey: 'AIzaSyBiBADX1Xh-AM-yxhbiWEEvqX4PhPSm9kzYH',
+      authDomain: 'lab-tek.firebaseapp.com',
+      projectId: 'lab-tek',
+      storageBucket: 'lab-tek.firebasestorage.app',
+      messagingSenderId: '961967387389',
+      appId: '1:961967387389:web:501da86fff7b7e89a18494',
+      measurementId: 'G-KGYNSCKSST5'
+    };
 
+    // ==================== STATE & CLOUD-FIRST STORAGE ENGINE ====================
+    const CACHE_STORAGE_KEY = 'labtek_cloud_cache_v3';
+    const SESSION_KEY = 'repair_shop_pos_v2_session';
+    const CUSTOM_FB_CONFIG_KEY = 'labtek_custom_firebase_cfg_v3';
+
+    let fbApp = null;
     let db = null;
     let auth = null;
     let cloudUser = null;
     let isCloudConnected = false;
+    let cloudSyncStatusText = 'جاري الاتصال بـ Firebase...';
     let unsubscribers = [];
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'labtek-center-db';
-    const _0x9f2a = 'eyJhcGlLZXkiOiJBSXphU3lCaUJBRFgxWGgtQU0teXhiaVdFRXZxWDRQaFBTbTlrellIIiwiYXV0aERvbWFpbiI6ImxhYi10ZWsuZmlyZWJhc2VhcHAuY29tIiwicHJvamVjdElkIjoibGFiLXRlayIsInN0b3JhZ2VCdWNrZXQiOiJsYWItdGVrLmZpcmViYXNlc3RvcmFnZS5hcHAiLCJtZXNzYWdpbmdTZW5kZXJJZCI6Ijk2MTk2NzM4NzM4OSIsImFwcElkIjoiMTo5NjE5NjczODczODk6d2ViOjUwMWRhODZmZmY3YjdlODlhMTg0OTQiLCJtZWFzdXJlbWVudElkIjoiRy1LR1lOU0NLU1Q1In0=';
+
     const defaultData = {
       settings: {
         shopName: 'مركز صيانة لاب تك',
@@ -1076,62 +1157,126 @@
       auditLogs: []
     };
 
-    let appState = loadLocalState();
+    let appState = loadCacheState();
     let currentUser = null;
     let posCart = [];
     let posSource = 'products';
     let pendingDeleteInvoiceId = null;
 
-    function loadLocalState() {
+    function loadCacheState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(CACHE_STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
           return {
             settings: { ...defaultData.settings, ...(parsed.settings || {}) },
             staff: parsed.staff && parsed.staff.length ? parsed.staff : defaultData.staff,
-            products: parsed.products || [],
+            products: parsed.products || defaultData.products,
             repairs: parsed.repairs || [],
             invoices: parsed.invoices || [],
             auditLogs: parsed.auditLogs || []
           };
         }
       } catch (e) {
-        console.error('Local load error:', e);
+        console.error('Cache load error:', e);
       }
       return JSON.parse(JSON.stringify(defaultData));
     }
 
-    function saveLocalState() {
+    function saveCacheState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        localStorage.setItem(CACHE_STORAGE_KEY, JSON.stringify(appState));
       } catch (e) {
-        console.error('Local save error:', e);
+        console.error('Cache save error:', e);
       }
     }
 
-    // ==================== SILENT CLOUD FIRESTORE SYNC ====================
-    function getSavedFirebaseConfig() {
-      try {
-        return JSON.parse(atob(_0x9f2a));
-      } catch (e) {
-        return null;
-      }
+    function updateCloudStatusUI() {
+      const badges = document.querySelectorAll('.cloud-status-badge');
+      badges.forEach(badge => {
+        if (isCloudConnected) {
+          badge.className = badge.className
+            .replace(/bg-\S+|text-\S+/g, '') + ' bg-emerald-500/15 text-emerald-600 border border-emerald-500/30';
+          badge.innerHTML = `<i class="fa-solid fa-cloud-check ml-1"></i><span>سحابي (${escapeHTML(getActiveFirebaseConfig().projectId)})</span>`;
+        } else {
+          badge.className = badge.className
+            .replace(/bg-\S+|text-\S+/g, '') + ' bg-amber-500/15 text-amber-700 border border-amber-500/30';
+          badge.innerHTML = `<i class="fa-solid fa-cloud-slash ml-1"></i><span>${escapeHTML(cloudSyncStatusText)}</span>`;
+        }
+      });
     }
+
+    // ==================== FIREBASE CLOUD PRIMARY ENGINE ====================
+    function getActiveFirebaseConfig() {
+      try {
+        const customRaw = localStorage.getItem(CUSTOM_FB_CONFIG_KEY);
+        if (customRaw) {
+          const parsed = JSON.parse(customRaw);
+          if (parsed && parsed.apiKey && parsed.projectId) {
+            return { ...FIREBASE_PROJECT_CONFIG, ...parsed };
+          }
+        }
+      } catch (e) {}
+      return { ...FIREBASE_PROJECT_CONFIG };
+    }
+
+    function populateFirebaseConfigForm() {
+      const cfg = getActiveFirebaseConfig();
+      const setVal = (id, v) => {
+        const el = document.getElementById(id);
+        if (el) el.value = v || '';
+      };
+      setVal('fb-project-id', cfg.projectId);
+      setVal('fb-api-key', cfg.apiKey);
+      setVal('fb-auth-domain', cfg.authDomain);
+      setVal('fb-storage-bucket', cfg.storageBucket);
+      setVal('fb-sender-id', cfg.messagingSenderId);
+      setVal('fb-app-id', cfg.appId);
+    }
+
+    document.getElementById('firebase-config-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const newCfg = {
+        projectId: document.getElementById('fb-project-id').value.trim(),
+        apiKey: document.getElementById('fb-api-key').value.trim(),
+        authDomain: document.getElementById('fb-auth-domain').value.trim(),
+        storageBucket: document.getElementById('fb-storage-bucket').value.trim(),
+        messagingSenderId: document.getElementById('fb-sender-id').value.trim(),
+        appId: document.getElementById('fb-app-id').value.trim()
+      };
+      localStorage.setItem(CUSTOM_FB_CONFIG_KEY, JSON.stringify(newCfg));
+      showToast('تم حفظ بيانات مشروع Firebase وجاري إعادة الاتصال...', 'info');
+      await initCloudSync();
+    });
+
+    window.resetFirebaseConfigToDefault = async function() {
+      localStorage.removeItem(CUSTOM_FB_CONFIG_KEY);
+      populateFirebaseConfigForm();
+      showToast('تمت استعادة إعدادات Firebase الافتراضية من الكود', 'info');
+      await initCloudSync();
+    };
 
     async function initCloudSync() {
       try {
         unsubscribers.forEach(unsub => { try { unsub(); } catch (e) {} });
         unsubscribers = [];
         isCloudConnected = false;
+        cloudSyncStatusText = 'جاري الاتصال بـ Firebase...';
+        updateCloudStatusUI();
 
-        const fbConfig = getSavedFirebaseConfig();
+        if (fbApp) {
+          try { await deleteApp(fbApp); } catch (e) {}
+          fbApp = null;
+        }
 
-        if (!fbConfig || !fbConfig.apiKey) {
+        const fbConfig = getActiveFirebaseConfig();
+        if (!fbConfig || !fbConfig.apiKey || !fbConfig.projectId) {
+          cloudSyncStatusText = 'ينقصه إعداد Firebase';
+          updateCloudStatusUI();
           return;
         }
 
-        const fbApp = initializeApp(fbConfig, 'labtek-' + Date.now());
+        fbApp = initializeApp(fbConfig, 'labtek-primary-app');
         db = getFirestore(fbApp);
         auth = getAuth(fbApp);
 
@@ -1144,29 +1289,46 @@
         }
 
         if (!cloudUser) {
+          cloudSyncStatusText = 'فشل مصادقة السحابة (كاش محلي)';
+          updateCloudStatusUI();
           return;
         }
-        isCloudConnected = true;
 
-        // Subscribe to collections in real-time
+        isCloudConnected = true;
+        cloudSyncStatusText = 'متصل بـ Firebase';
+        updateCloudStatusUI();
+
+        // Cloud-first real-time listeners: Firestore is the authoritative source
         const collectionsToSync = ['products', 'repairs', 'invoices', 'staff', 'auditLogs'];
         collectionsToSync.forEach((colName) => {
           const colRef = collection(db, 'artifacts', appId, 'public', 'data', colName);
           const unsub = onSnapshot(colRef, (snapshot) => {
-            if (!snapshot.empty) {
-              const items = [];
-              snapshot.forEach(d => items.push(d.data()));
-              if (colName === 'auditLogs') {
-                items.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
-              }
-              appState[colName] = items;
-              saveLocalState();
-              refreshAllUI();
-            } else if (appState[colName].length > 0) {
-              appState[colName].forEach(item => syncDocToCloud(colName, item.id, item));
+            const items = [];
+            snapshot.forEach(d => items.push(d.data()));
+
+            if (colName === 'auditLogs') {
+              items.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+            } else if (colName === 'invoices') {
+              items.sort((a, b) => new Date(b.date) - new Date(a.date));
             }
-          }, () => {
-            // Silent listener fallback
+
+            if (!snapshot.empty) {
+              appState[colName] = items;
+            } else if (colName === 'staff') {
+              // Ensure default admin exists in cloud on first boot if staff collection is empty
+              const adminDoc = defaultData.staff[0];
+              appState.staff = [adminDoc];
+              setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'staff', adminDoc.id), adminDoc).catch(() => {});
+            } else {
+              appState[colName] = [];
+            }
+
+            saveCacheState();
+            refreshAllUI();
+          }, (err) => {
+            console.warn(`Cloud listener error (${colName}):`, err);
+            cloudSyncStatusText = 'وضع الكاش المؤقت';
+            updateCloudStatusUI();
           });
           unsubscribers.push(unsub);
         });
@@ -1174,8 +1336,8 @@
         const settingsDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'meta', 'settings');
         const unsubSettings = onSnapshot(settingsDocRef, (snap) => {
           if (snap.exists()) {
-            appState.settings = { ...appState.settings, ...snap.data() };
-            saveLocalState();
+            appState.settings = { ...defaultData.settings, ...snap.data() };
+            saveCacheState();
             applyShopSettingsUI();
           } else {
             setDoc(settingsDocRef, appState.settings).catch(() => {});
@@ -1183,29 +1345,41 @@
         }, () => {});
         unsubscribers.push(unsubSettings);
       } catch (err) {
+        console.error('Firebase init error:', err);
         isCloudConnected = false;
+        cloudSyncStatusText = 'كاش مؤقت (تعذر الاتصال)';
+        updateCloudStatusUI();
       }
     }
 
-    async function syncDocToCloud(colName, docId, data) {
-      saveLocalState();
-      if (!isCloudConnected || !db || !cloudUser) return;
+    async function saveToCloud(colName, docId, data) {
+      // Update local cache as backup and write to Firebase Firestore as primary store
+      saveCacheState();
+      if (!isCloudConnected || !db || !cloudUser) {
+        showToast('تم الحفظ في الكاش المؤقت وسيتم رفعه عند توفر اتصال Firebase', 'info');
+        return;
+      }
       try {
         const ref = doc(db, 'artifacts', appId, 'public', 'data', colName, String(docId));
         await setDoc(ref, data);
       } catch (e) {
-        // Silent sync fallback
+        console.error(`Cloud write error (${colName}/${docId}):`, e);
+        showToast('تعذر الحفظ المباشر على Firebase، تم الإبقاء في الكاش المؤقت', 'error');
       }
     }
 
-    async function deleteDocFromCloud(colName, docId) {
-      saveLocalState();
-      if (!isCloudConnected || !db || !cloudUser) return;
+    async function deleteFromCloud(colName, docId) {
+      saveCacheState();
+      if (!isCloudConnected || !db || !cloudUser) {
+        showToast('تم الحذف محلياً وسيتم تطبيقه على Firebase عند الاتصال', 'info');
+        return;
+      }
       try {
         const ref = doc(db, 'artifacts', appId, 'public', 'data', colName, String(docId));
         await deleteDoc(ref);
       } catch (e) {
-        // Silent delete fallback
+        console.error(`Cloud delete error (${colName}/${docId}):`, e);
+        showToast('تعذر الحذف المباشر من Firebase', 'error');
       }
     }
 
@@ -1227,7 +1401,7 @@
       if (appState.auditLogs.length > 2000) {
         appState.auditLogs = appState.auditLogs.slice(0, 2000);
       }
-      syncDocToCloud('auditLogs', logEntry.id, logEntry);
+      saveToCloud('auditLogs', logEntry.id, logEntry);
       if (currentUser && currentUser.role === 'مدير') {
         renderAuditLog();
       }
@@ -1265,9 +1439,9 @@
       if (!phone) return '';
       let clean = String(phone).replace(/\D/g, '');
       if (clean.startsWith('01') && clean.length === 11) {
-        clean = '2' + clean; // Egypt country code default
+        clean = '2' + clean;
       } else if (clean.startsWith('05') && clean.length === 10) {
-        clean = '966' + clean.substring(1); // KSA fallback
+        clean = '966' + clean.substring(1);
       }
       return clean;
     }
@@ -1317,7 +1491,6 @@
       document.getElementById('current-user-name').textContent = currentUser.fullName;
       document.getElementById('current-user-role').textContent = currentUser.role;
 
-      // Role permissions check: Only Admin ('مدير') can see Staff, Audit Log, and Shop Settings
       const isAdmin = currentUser.role === 'مدير';
       document.getElementById('nav-staff-btn').classList.toggle('hidden', !isAdmin);
       document.getElementById('nav-audit-btn').classList.toggle('hidden', !isAdmin);
@@ -1326,13 +1499,14 @@
       if (clearAuditBtn) clearAuditBtn.classList.toggle('hidden', !isAdmin);
 
       applyShopSettingsUI();
+      populateFirebaseConfigForm();
+      updateCloudStatusUI();
       refreshAllUI();
       if (window.lucide) window.lucide.createIcons();
     }
 
     // ==================== NAVIGATION ====================
     window.switchTab = function(tabName) {
-      // Security guard: Prevent non-admins from opening admin-only tabs
       const adminTabs = ['staff', 'audit-log', 'shop-settings'];
       if (adminTabs.includes(tabName) && (!currentUser || currentUser.role !== 'مدير')) {
         showToast('عذراً، هذه الصفحة متاحة للمدير العام فقط', 'error');
@@ -1399,7 +1573,7 @@
         shopAddress: document.getElementById('setting-shop-address').value.trim(),
         shopFooter: document.getElementById('setting-shop-footer').value.trim()
       };
-      saveLocalState();
+      saveCacheState();
       applyShopSettingsUI();
       if (isCloudConnected && db && cloudUser) {
         try {
@@ -1407,7 +1581,7 @@
         } catch (err) {}
       }
       recordAuditLog('إعدادات المحل', 'تعديل', `تحديث بيانات المحل (${oldName} ⬅️ ${appState.settings.shopName})`);
-      showToast('تم حفظ بيانات المحل بنجاح');
+      showToast('تم حفظ بيانات المحل على Firebase بنجاح');
     });
 
     // ==================== INVENTORY MANAGEMENT ====================
@@ -1465,7 +1639,7 @@
           'تعديل',
           `تعديل الصنف "${productObj.name}" (${productObj.sku}) | السعر: ${old.price} ⬅️ ${productObj.price} ج.م | الكمية: ${old.stock} ⬅️ ${productObj.stock}`
         );
-        showToast('تم تحديث بيانات المنتج');
+        showToast('تم تحديث بيانات المنتج على Firebase');
       } else {
         appState.products.unshift(productObj);
         recordAuditLog(
@@ -1473,10 +1647,10 @@
           'إضافة',
           `إضافة منتج جديد للمخزون: "${productObj.name}" (${productObj.sku}) | التصنيف: ${productObj.category} | السعر: ${productObj.price} ج.م | الكمية: ${productObj.stock}`
         );
-        showToast('تم إضافة المنتج للمخزون');
+        showToast('تم إضافة المنتج إلى Firebase');
       }
 
-      syncDocToCloud('products', productObj.id, productObj);
+      saveToCloud('products', productObj.id, productObj);
       closeModal('product-modal');
       refreshAllUI();
     });
@@ -1484,7 +1658,7 @@
     window.deleteProduct = function(id) {
       const target = appState.products.find(x => x.id === id);
       appState.products = appState.products.filter(x => x.id !== id);
-      deleteDocFromCloud('products', id);
+      deleteFromCloud('products', id);
       if (target) {
         recordAuditLog(
           'المخزون والإكسسوارات',
@@ -1709,7 +1883,7 @@
           'تعديل',
           `تعديل تذكرة الصيانة (${repairObj.ticketNumber}) للعميل "${repairObj.customerName}" - الجهاز: ${repairObj.deviceModel} | الحالة: ${existingObj.status} ⬅️ ${repairObj.status} | التكلفة: ${existingObj.cost} ⬅️ ${repairObj.cost} ج.م`
         );
-        showToast('تم تحديث بيانات تذكرة الصيانة');
+        showToast('تم تحديث بيانات تذكرة الصيانة على Firebase');
       } else {
         appState.repairs.unshift(repairObj);
         recordAuditLog(
@@ -1717,10 +1891,10 @@
           'إضافة',
           `استلام جهاز صيانة جديد برقم تذكرة (${repairObj.ticketNumber}) | العميل: "${repairObj.customerName}" (${repairObj.customerPhone}) | الجهاز: ${repairObj.deviceModel} | العطل: ${repairObj.fault} | التكلفة: ${repairObj.cost} ج.م (عربون: ${repairObj.deposit} ج.م)`
         );
-        showToast(`تم تسجيل استلام الجهاز برقم تذكرة ${ticketNum}`);
+        showToast(`تم تسجيل استلام الجهاز برقم تذكرة ${ticketNum} على Firebase`);
       }
 
-      syncDocToCloud('repairs', repairObj.id, repairObj);
+      saveToCloud('repairs', repairObj.id, repairObj);
       closeModal('repair-modal');
       refreshAllUI();
     });
@@ -1730,7 +1904,7 @@
       if (!r) return;
       const oldStatus = r.status;
       r.status = newStatus;
-      syncDocToCloud('repairs', r.id, r);
+      saveToCloud('repairs', r.id, r);
       recordAuditLog(
         'أجهزة الصيانة',
         'تغيير حالة',
@@ -1743,7 +1917,7 @@
     window.deleteRepair = function(id) {
       const target = appState.repairs.find(x => x.id === id);
       appState.repairs = appState.repairs.filter(x => x.id !== id);
-      deleteDocFromCloud('repairs', id);
+      deleteFromCloud('repairs', id);
       if (target) {
         recordAuditLog(
           'أجهزة الصيانة',
@@ -2193,26 +2367,25 @@
         createdBy: currentUser.fullName
       };
 
-      // Deduct stock & update repair tickets
       posCart.forEach(item => {
         if (item.type === 'product') {
           const prod = appState.products.find(p => p.id === item.refId);
           if (prod) {
             prod.stock = Math.max(0, prod.stock - item.qty);
-            syncDocToCloud('products', prod.id, prod);
+            saveToCloud('products', prod.id, prod);
           }
         } else if (item.type === 'repair') {
           const rep = appState.repairs.find(r => r.id === item.refId);
           if (rep) {
             rep.status = 'تم التسليم';
             rep.invoiced = true;
-            syncDocToCloud('repairs', rep.id, rep);
+            saveToCloud('repairs', rep.id, rep);
           }
         }
       });
 
       appState.invoices.unshift(invoiceObj);
-      syncDocToCloud('invoices', invoiceObj.id, invoiceObj);
+      saveToCloud('invoices', invoiceObj.id, invoiceObj);
 
       const itemsSummary = invoiceObj.items.map(i => `${i.name} (×${i.qty})`).join('، ');
       recordAuditLog(
@@ -2223,7 +2396,7 @@
 
       clearPosCart();
       refreshAllUI();
-      showToast(`تم إصدار الفاتورة ${invoiceNum} بنجاح`);
+      showToast(`تم إصدار الفاتورة ${invoiceNum} وحفظها على Firebase`);
 
       if (sendWhatsAppAfter) {
         sendInvoiceWhatsApp(invoiceObj.id);
@@ -2383,12 +2556,11 @@
 
       printArea.innerHTML = `
         <div dir="rtl" style="width: 100%; max-width: 780px; margin: 0 auto; font-family: 'Cairo', sans-serif; color: #0f172a; background: #ffffff; padding: 12px;">
-          <!-- Header -->
           <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #1e3a8a; padding-bottom: 12px; margin-bottom: 14px;">
             <div>
-              <h1 style="font-size: 24px; font-weight: 900; color: #1e3a8a; margin: 0;">شركة لاب تك (LAB TEK)</h1>
-              <span style="display: inline-block; background: #eff6ff; color: #1d4ed8; font-weight: 800; font-size: 13px; padding: 2px 10px; border-radius: 6px; margin-top: 4px; border: 1px solid #bfdbfe;">فرع المهندسين</span>
-              <p style="font-size: 12px; color: #475569; margin: 5px 0 0; font-weight: 600;">${escapeHTML(s.shopAddress)} | هاتف: ${escapeHTML(s.shopPhone)}</p>
+              <h1 style="font-size: 24px; font-weight: 900; color: #1e3a8a; margin: 0;">${escapeHTML(s.shopName)}</h1>
+              <span style="display: inline-block; background: #eff6ff; color: #1d4ed8; font-weight: 800; font-size: 13px; padding: 2px 10px; border-radius: 6px; margin-top: 4px; border: 1px solid #bfdbfe;">${escapeHTML(s.shopAddress)}</span>
+              <p style="font-size: 12px; color: #475569; margin: 5px 0 0; font-weight: 600;">هاتف: ${escapeHTML(s.shopPhone)}</p>
             </div>
             <div style="text-align: center; border: 2px solid #1e3a8a; padding: 8px 20px; border-radius: 10px; background: #f8fafc;">
               <h2 style="font-size: 20px; font-weight: 900; color: #0f172a; margin: 0;">بيـــان</h2>
@@ -2396,7 +2568,6 @@
             </div>
           </div>
 
-          <!-- Customer & Document Info -->
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 12px 16px; margin-bottom: 14px; font-size: 13px; font-weight: 700;">
             <div style="display: flex; align-items: baseline; gap: 8px;">
               <span>التاريخ:</span>
@@ -2420,7 +2591,6 @@
             </div>
           </div>
 
-          <!-- Empty Rows Table -->
           <table style="width: 100%; border-collapse: collapse; margin-bottom: 14px;">
             <thead>
               <tr>
@@ -2434,7 +2604,6 @@
             <tbody>${emptyRows}</tbody>
           </table>
 
-          <!-- Summary & Notes -->
           <div style="display: flex; justify-content: space-between; gap: 16px; margin-bottom: 16px;">
             <div style="flex: 1; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 10px 14px; background: #f8fafc;">
               <h4 style="font-size: 12px; font-weight: 800; color: #1e3a8a; margin: 0 0 6px 0;">ملاحظات وشروط الضمان:</h4>
@@ -2455,20 +2624,19 @@
             </div>
           </div>
 
-          <!-- Signatures -->
           <div style="display: flex; justify-content: space-between; text-align: center; margin-top: 20px; padding: 0 20px;">
             <div style="width: 170px;">
               <p style="font-size: 13px; font-weight: 800; margin: 0 0 32px 0;">توقيع المستلم / العميل</p>
               <div style="border-top: 1.5px solid #475569;"></div>
             </div>
             <div style="width: 170px;">
-              <p style="font-size: 13px; font-weight: 800; margin: 0 0 32px 0;">ختم وتوقيع شركة لاب تك</p>
+              <p style="font-size: 13px; font-weight: 800; margin: 0 0 32px 0;">ختم وتوقيع ${escapeHTML(s.shopName)}</p>
               <div style="border-top: 1.5px solid #475569;"></div>
             </div>
           </div>
 
           <div style="margin-top: 18px; padding-top: 8px; border-top: 2px solid #e2e8f0; text-align: center; font-size: 11px; font-weight: 700; color: #475569;">
-            شركة لاب تك - فرع المهندسين | هذا البيان صالح للكتابة اليدوية ومعتمد بختم الشركة
+            ${escapeHTML(s.shopName)} - ${escapeHTML(s.shopAddress)} | هذا البيان صالح للكتابة اليدوية ومعتمد بختم المركز
           </div>
         </div>
       `;
@@ -2478,7 +2646,7 @@
       recordAuditLog(
         'فواتير ومبيعات',
         'طباعة/واتساب',
-        'طباعة نموذج بيان فارغ (A4) - شركة لاب تك فرع المهندسين'
+        'طباعة نموذج بيان فارغ (A4)'
       );
     };
 
@@ -2521,28 +2689,27 @@
         return;
       }
 
-      // Restore product quantities & revert repair tickets
       if (Array.isArray(target.items)) {
         target.items.forEach(item => {
           if (item.type === 'product') {
             const prod = appState.products.find(p => p.id === item.refId);
             if (prod) {
               prod.stock = Number(prod.stock || 0) + Number(item.qty || 0);
-              syncDocToCloud('products', prod.id, prod);
+              saveToCloud('products', prod.id, prod);
             }
           } else if (item.type === 'repair') {
             const rep = appState.repairs.find(r => r.id === item.refId);
             if (rep) {
               rep.status = 'جاهز للتسليم';
               rep.invoiced = false;
-              syncDocToCloud('repairs', rep.id, rep);
+              saveToCloud('repairs', rep.id, rep);
             }
           }
         });
       }
 
       appState.invoices = appState.invoices.filter(x => x.id !== invId);
-      deleteDocFromCloud('invoices', invId);
+      deleteFromCloud('invoices', invId);
 
       recordAuditLog(
         'فواتير ومبيعات',
@@ -2658,7 +2825,7 @@
           'تعديل',
           `تعديل حساب الموظف "${staffObj.fullName}" (${staffObj.username}) | الصلاحية: ${old.role} ⬅️ ${staffObj.role} | الحالة: ${staffObj.active ? 'نشط' : 'موقوف'}`
         );
-        showToast('تم تحديث بيانات الموظف');
+        showToast('تم تحديث بيانات الموظف على Firebase');
       } else {
         appState.staff.push(staffObj);
         recordAuditLog(
@@ -2666,10 +2833,10 @@
           'إضافة',
           `إنشاء حساب موظف جديد: "${staffObj.fullName}" (اسم الدخول: ${staffObj.username}) بصلاحية (${staffObj.role})`
         );
-        showToast('تم إنشاء حساب الموظف بنجاح');
+        showToast('تم إنشاء حساب الموظف على Firebase بنجاح');
       }
 
-      syncDocToCloud('staff', staffObj.id, staffObj);
+      saveToCloud('staff', staffObj.id, staffObj);
       closeModal('staff-modal');
       renderStaff();
     });
@@ -2681,7 +2848,7 @@
       }
       const target = appState.staff.find(x => x.id === id);
       appState.staff = appState.staff.filter(x => x.id !== id);
-      deleteDocFromCloud('staff', id);
+      deleteFromCloud('staff', id);
       if (target) {
         recordAuditLog(
           'إدارة الموظفين',
@@ -2727,14 +2894,12 @@
     // ==================== GENERAL MANAGER AUDIT LOG RENDERING ====================
     function getFilteredAuditLogs() {
       const searchEl = document.getElementById('audit-search');
-      const empEl = document.getElementById('audit-filter-employee');
       const catEl = document.getElementById('audit-filter-category');
       const typeEl = document.getElementById('audit-filter-type');
       const fromEl = document.getElementById('audit-date-from');
       const toEl = document.getElementById('audit-date-to');
 
       const search = searchEl ? searchEl.value.trim().toLowerCase() : '';
-      const empFilter = empEl ? empEl.value : 'all';
       const catFilter = catEl ? catEl.value : 'all';
       const typeFilter = typeEl ? typeEl.value : 'all';
       const dateFrom = fromEl ? fromEl.value : '';
@@ -2745,7 +2910,6 @@
           (log.details && log.details.toLowerCase().includes(search)) ||
           (log.employeeName && log.employeeName.toLowerCase().includes(search)) ||
           (log.category && log.category.toLowerCase().includes(search));
-        const matchEmp = empFilter === 'all' || log.employeeName === empFilter;
         const matchCat = catFilter === 'all' || log.category === catFilter;
         const matchType = typeFilter === 'all' || log.actionType === typeFilter;
 
@@ -2753,7 +2917,7 @@
         const matchFrom = !dateFrom || logDate >= dateFrom;
         const matchTo = !dateTo || logDate <= dateTo;
 
-        return matchSearch && matchEmp && matchCat && matchType && matchFrom && matchTo;
+        return matchSearch && matchCat && matchType && matchFrom && matchTo;
       });
     }
 
@@ -2871,11 +3035,11 @@
 
       const logsToDelete = [...appState.auditLogs];
       appState.auditLogs = [];
-      saveLocalState();
+      saveCacheState();
 
       logsToDelete.forEach(log => {
         if (log && log.id) {
-          deleteDocFromCloud('auditLogs', log.id);
+          deleteFromCloud('auditLogs', log.id);
         }
       });
 
@@ -2907,7 +3071,6 @@
       document.getElementById('stat-ready-repairs').textContent = readyRepairs.length;
       document.getElementById('stat-low-stock').textContent = lowStockProducts.length;
 
-      // Sidebar badges
       document.getElementById('nav-repairs-count').textContent = activeRepairs.length + readyRepairs.length;
       const lowBadge = document.getElementById('nav-lowstock-count');
       if (lowStockProducts.length > 0) {
@@ -2917,7 +3080,6 @@
         lowBadge.classList.add('hidden');
       }
 
-      // Recent repairs table
       const recentRepBody = document.getElementById('dashboard-recent-repairs');
       const topRepairs = appState.repairs.slice(0, 5);
       recentRepBody.innerHTML = topRepairs.length ? topRepairs.map(r => `
@@ -2932,7 +3094,6 @@
         </tr>
       `).join('') : `<tr><td colspan="4" class="py-6 text-center text-slate-400 text-xs">لا توجد أجهزة مسجلة</td></tr>`;
 
-      // Low stock table
       const lowBody = document.getElementById('dashboard-low-stock');
       lowBody.innerHTML = lowStockProducts.length ? lowStockProducts.slice(0, 5).map(p => `
         <tr class="hover:bg-slate-50">
@@ -2958,9 +3119,10 @@
     }
 
     // ==================== INITIALIZATION ====================
-    (function bootstrapApp() {
+    (async function bootstrapApp() {
       applyShopSettingsUI();
-      initCloudSync();
+      populateFirebaseConfigForm();
+      await initCloudSync();
       try {
         const savedSession = sessionStorage.getItem(SESSION_KEY);
         if (savedSession) {
